@@ -181,6 +181,58 @@ footer .seal{width:40px;height:40px;font-size:15px;vertical-align:middle;margin-
  .word .z{min-width:88px;font-size:25px}.grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
  .stat{min-width:104px;flex:1}.flash-inner{min-height:300px}
 }
+
+/* ===== optimization pass ===== */
+header{padding:18px 18px 4px}
+.hero{padding:24px 26px 64px}
+h1{font-size:clamp(38px,7vw,58px)}
+.hero-zh{font-size:clamp(24px,4.5vw,34px)}
+.slogan{font-size:15.5px;margin:10px 0 16px}
+.hero-stats{margin-top:16px}
+.stat{padding:10px 14px;min-width:112px}
+.stat b{font-size:20px}
+.stat .goalbar{height:6px;background:rgba(0,0,0,.55);border-radius:99px;margin-top:7px;overflow:hidden}
+.stat .goalbar i{display:block;height:100%;background:linear-gradient(90deg,var(--jade),var(--gold));border-radius:99px;transition:width .4s}
+nav button{min-height:44px}
+nav button .cnt-badge{background:var(--lacquer2);color:#fff3d6;border-radius:99px;padding:1px 8px;font-size:12.5px;font-weight:800}
+.btn,.opt,select,input[type=search]{min-height:48px}
+.btn:active,.opt:active,nav button:active{transform:scale(.98)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.flash{touch-action:pan-y}
+.flash-inner{transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.flash-inner.drag{transition:none}
+.kbd-hint{color:var(--mut);font-size:13px;text-align:center;margin-top:8px}
+.kbd-hint b{color:var(--gold2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-weight:700}
+.opt{position:relative;padding-left:56px}
+.opt .num{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;
+ border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--gold2)}
+.opt.right .num,.opt.wrong .num{color:#fff;border-color:rgba(255,255,255,.5)}
+.opt:disabled{opacity:.92;cursor:default}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14.5px;margin-bottom:6px}
+.quiz-top b{color:var(--gold2)}
+.flash-actions{position:sticky;bottom:10px;z-index:15;background:rgba(22,13,10,.88);backdrop-filter:blur(8px);
+ border:1px solid var(--line);border-radius:18px;padding:10px;margin-top:14px}
+.flash-actions .row{margin:0}
+.flash-nav{display:flex;gap:10px;margin-top:10px}
+.flash-nav .btn{flex:1}
+.lesson-tile .go{margin-top:10px;display:inline-flex;align-items:center;gap:6px;color:var(--gold2);font-weight:800;font-size:14px}
+.word{padding:11px 14px}
+.dict-count{color:var(--mut);font-size:14px;margin:10px 2px}
+@media(max-width:600px){
+ .hero{padding:20px 18px 58px}
+ .lanterns{opacity:.85}
+ .slogan{display:none}
+ .stat{min-width:calc(50% - 6px)}
+ main{padding:6px 14px 56px}
+ h2{margin:18px 0 4px}
+ .flash-inner{min-height:280px}
+ .kbd-hint{display:none}
+ .word .z{min-width:76px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+ html{scroll-behavior:auto}
+}
 </style></head><body>
 <header>
  <div class="hero">
@@ -228,11 +280,19 @@ footer .seal{width:40px;height:40px;font-size:15px;vertical-align:middle;margin-
   <div class="face back" id="faceBack"></div>
  </div></div>
  <div class="flash-meta"><span id="flashInfo"></span><span id="stats"></span></div>
- <div class="row">
-  <button class="btn big bad" id="unknownBtn">✗ Chưa thuộc</button>
-  <button class="btn big gold" id="listenBtn"></button>
-  <button class="btn big ok" id="knownBtn">✓ Thuộc rồi</button>
+ <div class="flash-actions">
+  <div class="row">
+   <button class="btn big bad" id="unknownBtn">✗ Chưa thuộc</button>
+   <button class="btn big gold" id="listenBtn"></button>
+   <button class="btn big ok" id="knownBtn">✓ Thuộc rồi</button>
+  </div>
+  <div class="flash-nav">
+   <button class="btn" id="prevBtn">← Thẻ trước</button>
+   <button class="btn" id="flipBtn">Lật thẻ</button>
+   <button class="btn" id="nextBtn">Thẻ sau →</button>
+  </div>
  </div>
+ <p class="kbd-hint">Phím tắt: <b>Space</b> lật thẻ · <b>←</b><b>→</b> chuyển thẻ · <b>1</b> chưa thuộc · <b>2</b> thuộc rồi · <b>L</b> nghe · Quiz: <b>1–4</b> chọn đáp án · Vuốt thẻ trên điện thoại: trái = chưa thuộc, phải = thuộc rồi</p>
 </section>
 
 <section id="tab-quiz">
@@ -252,7 +312,7 @@ footer .seal{width:40px;height:40px;font-size:15px;vertical-align:middle;margin-
 <section id="tab-dict">
  <h2><span class="seal">典</span>Từ điển Baonese <small>252 TỪ</small></h2>
  <input type="search" id="dictQ" placeholder="Tìm chữ phồn thể, pinyin hoặc nghĩa tiếng Việt…">
- <div id="dictOut"></div>
+ <p class="dict-count" id="dictCount"></p><div id="dictOut"></div>
 </section>
 
 <section id="tab-pinyin">
@@ -281,11 +341,21 @@ const DATA={"words": [{"w": "你好", "p": "nǐhǎo", "v": "xin chào", "e": "�
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("baonese_"+k))??d}catch(e){return d}},set(k,v){localStorage.setItem("baonese_"+k,JSON.stringify(v))}};
 let known=new Set(store.get("known",[])), wrong=new Set(store.get("wrong",[]));
+const GOAL=20;
+let days=store.get("days",{}); // {"2026-12-21": count}
+const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function bumpToday(){const k=todayKey();days[k]=(days[k]||0)+1;store.set("days",days)}
+function streak(){let n=0;const d=new Date();if(!days[todayKey()])d.setDate(d.getDate()-1);
+ while(true){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  if(days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>';
 const SHUF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>';
 const REP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
-function save(){store.set("known",[...known]);store.set("wrong",[...wrong]);renderStats();renderLevels()}
-function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="zh-TW";u.rate=.82;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function save(){store.set("known",[...known]);store.set("wrong",[...wrong]);renderStats();renderLevels();renderLessonGrid();renderNavBadge()}
+let zhVoice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();zhVoice=vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}catch(e){}}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="zh-TW";if(zhVoice)u.voice=zhVoice;u.rate=.82;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const LEVELS=[
  ["Novice","Chuẩn bị","~300 từ","萌","#2a9d8f","Làm quen thanh điệu, chào hỏi, số đếm. Học ngay trong Bài 1–2."],
  ["Band A · Level 1","A1","~500 từ","入","#c1272d","180 từ Baonese Bài 1–10; mục tiêu sống sót hằng ngày ở Đài Loan."],
@@ -303,85 +373,141 @@ function renderLevels(){$("levels").innerHTML=LEVELS.map((l,i)=>{
  <small>${pool.length?`Đã thuộc ${done}/${pool.length} từ (${pct}%)`:"Chưa mở dữ liệu"}</small></div>`}).join("")}
 function renderStats(){
  const pct=Math.round(100*known.size/DATA.words.length);
+ const td=days[todayKey()]||0;
  $("heroStats").innerHTML=
-  `<div class="stat"><b>${known.size}/${DATA.words.length}</b><span>từ đã thuộc (${pct}%)</span></div>
+  `<div class="stat"><b>🔥 ${streak()} ngày</b><span>chuỗi ngày học</span></div>
+   <div class="stat"><b>${Math.min(td,GOAL)}/${GOAL}</b><span>mục tiêu hôm nay${td>=GOAL?" · đạt rồi!":""}</span><div class="goalbar"><i style="width:${Math.min(100,100*td/GOAL)}%"></i></div></div>
+   <div class="stat"><b>${known.size}/${DATA.words.length}</b><span>từ đã thuộc (${pct}%)</span></div>
    <div class="stat"><b>${wrong.size}</b><span>từ trong hộp ôn lại</span></div>
    <div class="stat"><b>14</b><span>bài học Band A</span></div>
    <div class="stat"><b>${DATA.radicals.length}</b><span>bộ thủ cơ bản</span></div>`;
  const s=$("stats");if(s)s.textContent=`Đã thuộc ${known.size}/${DATA.words.length} từ · hộp ôn lại ${wrong.size} từ`}
 const TABS=[["levels","級","Cấp bậc"],["lessons","課","Bài học"],["flash","卡","Flashcard"],["quiz","試","Quiz"],["review","溫","Ôn lại"],["dict","典","Từ điển"],["pinyin","音","Pinyin"],["radicals","部","Bộ thủ"],["shadow","影","Shadowing"]];
-$("nav").innerHTML=TABS.map(([k,z,n],i)=>`<button data-t="${k}" class="${i===0?"on":""}"><span class="nz">${z}</span>${n}</button>`).join("");
-function goTab(k){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===k));
+$("nav").innerHTML=TABS.map(([k,z,n],i)=>`<button data-t="${k}" class="${i===0?"on":""}"><span class="nz">${z}</span>${n}${k==="review"?'<span class="cnt-badge" id="reviewBadge" hidden></span>':""}</button>`).join("");
+function renderNavBadge(){const b=$("reviewBadge");if(!b)return;b.hidden=!wrong.size;b.textContent=wrong.size}
+let curTab="levels";
+function goTab(k){curTab=k;store.set("tab",k);
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===k));
  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+k));
  if(k==="review")renderReview();
- window.scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"})}
+ const nav=document.querySelector("nav");
+ if(window.scrollY>nav.offsetTop-70)window.scrollTo({top:nav.offsetTop,behavior:"smooth"});
+ const on=document.querySelector("nav button.on");if(on)on.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)goTab(b.dataset.t)};
 document.querySelector("section").classList.add("on");
-$("continueBtn").onclick=()=>goTab(wrong.size?"review":"flash");
+$("continueBtn").onclick=()=>{if(wrong.size){$("flashSel").value="__wrong";buildDeck();goTab("flash")}else goTab("flash")};
 $("togglePy").onchange=e=>document.body.classList.toggle("hidepy",!e.target.checked);
 const lessons=[...new Set(DATA.words.map(w=>w.lesson))];
 const opts=lessons.map(l=>`<option>${l}</option>`).join("");
 $("lessonSel").innerHTML=opts;$("flashSel").innerHTML=`<option value="">Tất cả từ</option><option value="__wrong">Hộp ôn lại</option>`+opts;
-$("lessonGrid").innerHTML=lessons.map((l,i)=>{
+function renderLessonGrid(){$("lessonGrid").innerHTML=lessons.map((l,i)=>{
  const pool=DATA.words.filter(w=>w.lesson===l),done=pool.filter(w=>known.has(w.w)).length;
  const pct=Math.round(100*done/pool.length);
  return `<button class="tile lesson-tile" data-l="${l}"><span class="no">第${i+1}課 · BÀI ${i+1}</span>
- <b>${l.split("·")[1]?.trim()||l}</b><small><span class="cnt">${pool.length} từ</span> · ${pool[0].level} · đã thuộc ${done}</small>
- <div class="bar"><i style="width:${pct}%"></i></div></button>`}).join("");
+ <b>${l.split("·")[1]?.trim()||l}</b><small><span class="cnt">${pool.length} từ</span> · ${pool[0].level} · đã thuộc ${done}/${pool.length} (${pct}%)</small>
+ <div class="bar"><i style="width:${pct}%"></i></div>
+ <span class="go">${pct===100?"✓ Thuộc hết bài này":"學 Học bài này →"}</span></button>`}).join("")}
+renderLessonGrid();
 $("lessonGrid").onclick=e=>{const t=e.target.closest("[data-l]");if(!t)return;
- $("lessonSel").value=t.dataset.l;renderLesson();
+ $("lessonSel").value=t.dataset.l;store.set("lesson",t.dataset.l);renderLesson();
+ $("flashSel").value=t.dataset.l;buildDeck();
  $("lessonWords").scrollIntoView({behavior:"smooth",block:"start"})};
 function wordRow(w){return `<div class="word"><div class="z">${w.w}</div><div style="flex:1"><span class="p">${w.p}</span> · ${w.v}<small>${w.e} · ${w.lesson} · ${w.level}${known.has(w.w)?' · <span class="known-tag">✓ đã thuộc</span>':""}</small></div><button class="spk" aria-label="Nghe ${w.w}" onclick="speak('${w.w}')">${SPK}</button></div>`}
 function renderLesson(){$("lessonWords").innerHTML=DATA.words.filter(w=>w.lesson===$("lessonSel").value).map(wordRow).join("")}
-$("lessonSel").onchange=renderLesson;renderLesson();
+$("lessonSel").onchange=()=>{store.set("lesson",$("lessonSel").value);renderLesson()};
+{const lastL=store.get("lesson","");if(lessons.includes(lastL))$("lessonSel").value=lastL}
+renderLesson();
 /* flashcard */
 let deck=[],di=0,flipped=false;
 $("shuffleBtn").innerHTML=SHUF+" Xáo thẻ";
 $("listenBtn").innerHTML=SPK+" Nghe";
-function buildDeck(){const v=$("flashSel").value;
+function buildDeck(keepIdx){const v=$("flashSel").value;store.set("flashSel",v);
  deck=v==="__wrong"?DATA.words.filter(w=>wrong.has(w.w)):v?DATA.words.filter(w=>w.lesson===v):[...DATA.words];
- di=0;flipped=false;showCard()}
+ di=keepIdx?Math.min(store.get("flashIdx",0),Math.max(deck.length-1,0)):0;flipped=false;showCard()}
 function showCard(){const w=deck[di];
  $("flashInner").classList.toggle("flipped",flipped);
  $("faceFront").innerHTML=!w?`<div class="vi">Hộp ôn lại trống. Giỏi lắm!</div><div class="hint">好棒！hǎobàng</div>`
   :`<span class="seal corner">${w.level}</span><div class="hanzi">${w.w}</div><div class="py">${w.p}</div><div class="hint">Bấm thẻ để lật xem nghĩa · 翻卡</div>`;
  $("faceBack").innerHTML=!w?`<div class="vi">Tiếp tục học bài mới thôi.</div>`
   :`<span class="seal corner">${w.level}</span><div class="hanzi" style="font-size:clamp(44px,10vw,64px)">${w.w}</div><div class="py">${w.p}</div><div class="vi">${w.v}</div><div class="ex">${w.e}</div>`;
- $("flashInfo").textContent=w?`Thẻ ${di+1}/${deck.length} · ${w.lesson} · ${w.level}`:""}
+ $("flashInfo").textContent=w?`Thẻ ${di+1}/${deck.length} · ${w.lesson} · ${w.level}${known.has(w.w)?" · ✓ đã thuộc":wrong.has(w.w)?" · trong hộp ôn lại":""}`:"";
+ store.set("flashIdx",di)}
 $("flashInner").onclick=()=>{flipped=!flipped;showCard()};
 $("flashSel").onchange=buildDeck;
 $("shuffleBtn").onclick=()=>{deck.sort(()=>Math.random()-.5);di=0;flipped=false;showCard()};
 $("listenBtn").onclick=()=>deck[di]&&speak(deck[di].w);
 function mark(ok){const w=deck[di];if(!w)return;
  if(ok){known.add(w.w);wrong.delete(w.w)}else{wrong.add(w.w);known.delete(w.w)}
- save();di=(di+1)%Math.max(deck.length,1);flipped=false;showCard()}
+ bumpToday();save();
+ if($("flashSel").value==="__wrong"&&ok){deck=deck.filter(x=>x.w!==w.w);if(di>=deck.length)di=0}
+ else di=(di+1)%Math.max(deck.length,1);
+ flipped=false;showCard()}
+function stepCard(d){if(!deck.length)return;di=(di+d+deck.length)%deck.length;flipped=false;showCard()}
+$("prevBtn").onclick=()=>stepCard(-1);
+$("nextBtn").onclick=()=>stepCard(1);
+$("flipBtn").onclick=()=>{flipped=!flipped;showCard()};
 $("knownBtn").onclick=()=>mark(true);$("unknownBtn").onclick=()=>mark(false);
-buildDeck();
+{const lastF=store.get("flashSel","");if([...$("flashSel").options].some(o=>o.value===lastF))$("flashSel").value=lastF}
+buildDeck(true);
+/* swipe flashcard: left=unknown, right=known */
+(()=>{const el=$("flashInner");let x0=null,dx=0;
+ el.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0});
+ el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;
+  if(Math.abs(dx)>8){el.classList.add("drag");el.style.transform=`translateX(${dx}px) rotate(${dx/40}deg)${flipped?" rotateY(180deg)":""}`}});
+ const end=()=>{if(x0===null)return;el.classList.remove("drag");el.style.transform="";
+  if(dx>70)mark(true);else if(dx<-70)mark(false);x0=null;dx=0};
+ el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end)})();
+/* keyboard shortcuts */
+document.addEventListener("keydown",e=>{
+ if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(curTab==="flash"){
+  if(e.code==="Space"){e.preventDefault();flipped=!flipped;showCard()}
+  else if(e.key==="ArrowRight")stepCard(1);
+  else if(e.key==="ArrowLeft")stepCard(-1);
+  else if(e.key==="1")mark(false);
+  else if(e.key==="2")mark(true);
+  else if(e.key.toLowerCase()==="l")deck[di]&&speak(deck[di].w);
+ }else if(curTab==="quiz"&&["1","2","3","4"].includes(e.key)){
+  const opts=$("quizBox").querySelectorAll(".opt:not(:disabled)");
+  const b=$("quizBox").querySelectorAll(".opt")[+e.key-1];
+  if(b&&!b.disabled)b.click();
+ }});
 /* quiz */
 let qScore=0,qTotal=0;
 function quiz(mode){const w=DATA.words[Math.floor(Math.random()*DATA.words.length)];
  const pool=DATA.words.filter(x=>x.w!==w.w).sort(()=>Math.random()-.5).slice(0,3);
  const choices=[w,...pool].sort(()=>Math.random()-.5);
- $("quizBox").innerHTML=(mode==="mean"
+ $("quizBox").innerHTML=`<div class="quiz-top"><span>${mode==="mean"?"Quiz nghĩa":"Quiz nghe"} · ${w.lesson}</span><span>Điểm phiên: <b>${qScore}/${qTotal}</b>${qTotal?` (${Math.round(100*qScore/qTotal)}%)`:""}</span></div>`
+  +(mode==="mean"
    ?`<div class="quiz-hanzi">${w.w}</div><div class="py" style="text-align:center">${w.p}</div><p style="text-align:center">Nghĩa là gì?</p>`
-   :`<p style="text-align:center">Nghe rồi chọn chữ đúng:</p><div style="text-align:center"><button class="btn big gold" id="qPlay">${SPK} Nghe từ</button></div>`)
-  +choices.map(c=>`<button class="opt" data-w="${c.w}">${mode==="mean"?c.v:c.w+" · "+c.v}</button>`).join("")
-  +`<p class="mut">Điểm phiên này: ${qScore}/${qTotal}</p>`;
+   :`<p style="text-align:center">Nghe rồi chọn chữ đúng:</p><div style="text-align:center"><button class="btn big gold" id="qPlay">${SPK} Nghe lại</button></div>`)
+  +choices.map((c,i)=>`<button class="opt" data-w="${c.w}"><span class="num">${i+1}</span>${mode==="mean"?c.v:c.w+" · "+c.v}</button>`).join("")
+  +`<p class="mut" id="qFb"></p>`;
  const play=$("qPlay");if(play){play.onclick=()=>speak(w.w);speak(w.w)}
- $("quizBox").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{qTotal++;
+ let locked=false;
+ $("quizBox").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(locked)return;locked=true;qTotal++;
    const right=b.dataset.w===w.w;
-   b.classList.add(right?"right":"wrong");
-   if(right){qScore++;known.add(w.w);wrong.delete(w.w)}else{wrong.add(w.w)}
-   save();setTimeout(()=>quiz(mode),1100)})}
+   $("quizBox").querySelectorAll(".opt").forEach(x=>{x.disabled=true;
+     if(x.dataset.w===w.w)x.classList.add("right")});
+   if(!right)b.classList.add("wrong");
+   if(right){qScore++;known.add(w.w);wrong.delete(w.w)}else{wrong.add(w.w);known.delete(w.w)}
+   bumpToday();save();
+   $("qFb").innerHTML=(right?"✓ Đúng! ":"✗ Chưa đúng. ")+`<b class="zh">${w.w}</b> ${w.p} — ${w.v}. <span class="zh">${w.e}</span>`;
+   speak(w.w);
+   setTimeout(()=>quiz(mode),right?1200:2400)})}
 $("quizMean").onclick=()=>quiz("mean");$("quizListen").onclick=()=>quiz("listen");
 /* review */
 function renderReview(){const list=DATA.words.filter(w=>wrong.has(w.w));
- $("reviewBox").innerHTML=list.length?`<p><b>${list.length} từ</b> trong hộp ôn lại. Học lại bằng flashcard hộp ôn lại hoặc quiz; thuộc rồi sẽ tự rời hộp.</p>`+list.map(wordRow).join("")
+ $("reviewBox").innerHTML=list.length?`<p><b>${list.length} từ</b> trong hộp ôn lại, ưu tiên ôn trước từ mới. Thuộc rồi sẽ tự rời hộp.</p>
+ <div class="row"><button class="btn red big" onclick="document.getElementById('flashSel').value='__wrong';buildDeck();goTab('flash')">Ôn flashcard hộp này</button>
+ <button class="btn gold big" onclick="goTab('quiz');quiz('mean')">Quiz ngay</button></div>`+list.map(wordRow).join("")
  :`<p>Hộp ôn lại trống. Làm quiz hoặc đánh dấu “Chưa thuộc” ở flashcard để thêm từ vào đây.</p>`}
 /* dictionary */
-function renderDict(){const q=$("dictQ").value.trim().toLowerCase();
- const list=q?DATA.words.filter(w=>(w.w+w.p+w.v).toLowerCase().includes(q)):DATA.words.slice(0,30);
- $("dictOut").innerHTML=(q?"":`<p class="mut">Hiện 30 từ đầu, gõ để tìm trong ${DATA.words.length} từ.</p>`)+list.map(wordRow).join("")}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+function renderDict(){const q=norm($("dictQ").value.trim());
+ const list=q?DATA.words.filter(w=>norm(w.w+" "+w.p+" "+w.v).includes(q)):DATA.words.slice(0,30);
+ $("dictCount").textContent=q?`Tìm thấy ${list.length} từ`:`Hiện 30 từ đầu, gõ để tìm trong ${DATA.words.length} từ (gõ không dấu cũng được, vd: nihao, cam on)`;
+ $("dictOut").innerHTML=list.slice(0,60).map(wordRow).join("")||`<p class="mut">Không thấy từ nào khớp. Thử gõ ngắn hơn.</p>`}
 $("dictQ").oninput=renderDict;renderDict();
 /* pinyin */
 const chip=(t,s)=>`<span class="chip" onclick="speak('${s||t}')">${t}</span>`;
@@ -392,5 +518,6 @@ $("finals").innerHTML="a o e i u ü ai ei ao ou an en ang eng ong ia ie iao iu i
 $("radGrid").innerHTML=DATA.radicals.map(r=>`<div class="tile rad"><div class="z">${r.r}</div><div class="py">${r.p}</div><small>bộ ${r.v}</small>${r.form&&r.form!==r.r?`<small class="form">dạng biến thể: ${r.form}</small>`:""}<small>Ví dụ: ${r.ex}</small><button class="spk" aria-label="Nghe bộ ${r.r}" onclick="speak('${r.r}')">${SPK}</button></div>`).join("");
 /* shadowing */
 $("shadowOut").innerHTML=DATA.shadow.map((s,i)=>`<div class="card"><div class="shadow-z">${s.z}</div><div class="shadow-p">${s.p}</div><p class="mut">${s.v}</p><button class="btn gold" onclick="speak(DATA.shadow[${i}].z)">${SPK} Nghe</button> <button class="btn" onclick="speak(DATA.shadow[${i}].z);setTimeout(()=>speak(DATA.shadow[${i}].z),2600)">${REP} Nghe 2 lần</button></div>`).join("");
-renderLevels();renderStats();
+renderLevels();renderStats();renderNavBadge();
+{const lastT=store.get("tab","");if(TABS.some(t=>t[0]===lastT)&&lastT!=="levels")goTab(lastT)}
 </script></body></html>
