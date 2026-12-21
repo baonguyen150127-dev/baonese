@@ -603,6 +603,11 @@ footer .seal{width:40px;height:40px;font-size:13px;vertical-align:middle;margin-
  .brand-row{gap:14px}
  .hero{padding-bottom:58px}
 }
+
+/* nằm im: tắt rung/đung đưa/nảy, hover chỉ đổi màu/bóng */
+.hero,.wreath,.wreath-svg,.seal,.tile .badge,nav button .nz,.stat,.card,.tile,.widget-card,.btn,.cta,.chip,.opt,.spk,.tone-btn{animation:none!important}
+.cta:hover,.tile:hover,.widget-card:hover,.btn:hover,.chip:hover,.tone-btn:hover,.opt:hover,.spk:hover{transform:none}
+.btn:active,.opt:active,nav button:active{transform:none}
 </style></head><body>
 <header>
  <div class="hero">
@@ -962,7 +967,7 @@ buildDeck(true);
 (()=>{const el=$("flashInner");let x0=null,dx=0;
  el.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0});
  el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;
-  if(Math.abs(dx)>8){el.classList.add("drag");el.style.transform=`translateX(${dx}px) rotate(${dx/40}deg)${flipped?" rotateY(180deg)":""}`}});
+  if(Math.abs(dx)>8){el.classList.add("drag");el.style.transform=`translateX(${dx}px)${flipped?" rotateY(180deg)":""}`}});
  const end=()=>{if(x0===null)return;el.classList.remove("drag");el.style.transform="";
   if(dx>70)mark(true);else if(dx<-70)mark(false);x0=null;dx=0};
  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end)})();
