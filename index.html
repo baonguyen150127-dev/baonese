@@ -324,6 +324,51 @@ header,main,footer{max-width:1060px}
  .py-detail{top:8px}
 }
 
+
+/* ===== cá nhân hoá ===== */
+.pers-sub{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pers-sub button{flex:1 1 130px;background:rgba(247,236,212,.06);color:var(--cream);border:1px solid var(--line);
+ border-radius:16px;padding:12px 8px;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s;min-height:52px}
+.pers-sub button .nz{display:block;font-family:"Noto Serif TC",serif;color:var(--gold2);font-size:19px;margin-bottom:2px}
+.pers-sub button.on{background:linear-gradient(92deg,var(--lacquer2),var(--lacquer));border-color:var(--gold);color:#fff3d6}
+.pers-pane{display:none}.pers-pane.on{display:block;animation:rise .3s ease}
+.pers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}
+.widget-card{border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(160deg,rgba(247,236,212,.09),rgba(18,11,8,.55));
+ cursor:pointer;text-align:left;font-family:inherit;color:var(--cream);transition:.15s;width:100%}
+.widget-card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.widget-card b{display:block;font-size:24px;color:var(--gold2);margin:4px 0}
+.widget-card span{color:var(--mut);font-size:13.5px;line-height:1.5}
+.widget-card .wz{font-family:"Noto Serif TC",serif;color:var(--jade2);font-size:17px}
+.plan-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.plan-form label{color:var(--mut);font-size:13.5px;font-weight:700;display:block}
+.plan-form select,.plan-form input{margin-top:6px}
+input[type=date],input[type=number],input[type=text]{background:#241209;color:var(--cream);border:1px solid var(--line);
+ border-radius:14px;padding:12px 14px;font-size:16px;width:100%;font-family:inherit;min-height:48px}
+.task-list{margin:10px 0;padding:0;list-style:none}
+.task-list li{display:flex;gap:12px;align-items:center;border:1px solid rgba(212,175,55,.22);border-radius:16px;
+ padding:13px 16px;margin:9px 0;background:linear-gradient(160deg,rgba(247,236,212,.075),rgba(247,236,212,.03))}
+.task-list .tz{font-family:"Noto Serif TC",serif;color:var(--gold2);font-size:21px;flex:0 0 auto}
+.task-list div{flex:1;line-height:1.55}.task-list small{color:var(--mut);display:block}
+.star-btn{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);cursor:pointer;
+ background:rgba(247,236,212,.06);color:var(--mut);font-size:20px;transition:.15s}
+.star-btn.saved{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#3a1602;border-color:transparent}
+.note-in{margin-top:8px;font-size:14.5px!important;padding:9px 12px!important;min-height:42px!important}
+.gram-card h3{margin:0 0 6px;font-size:19px}.gram-card h3 .zh{color:var(--gold2);font-size:23px}
+.gram-struct{background:rgba(0,0,0,.35);border:1px dashed rgba(212,175,55,.45);border-radius:12px;padding:10px 14px;
+ font-family:"Noto Serif TC",serif;font-size:18px;margin:10px 0;line-height:1.6}
+.gram-ex{line-height:1.7;margin:8px 0}.gram-ex .zh{font-size:19px}
+.gram-ex .gp{color:var(--gold2);font-weight:600}.gram-ex small{color:var(--mut);display:block}
+.gram-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chart{display:flex;align-items:flex-end;gap:4px;height:150px;margin:16px 0 6px;padding:0 2px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.chart .col i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;
+ background:linear-gradient(180deg,var(--gold2),var(--lacquer2));min-height:3px}
+.chart .col.today i{background:linear-gradient(180deg,var(--jade2),var(--jade))}
+.chart .col small{color:var(--mut);font-size:10.5px;white-space:nowrap}
+.chart .col b{color:var(--gold2);font-size:12px}
+@media(max-width:640px){.pers-sub button{flex:1 1 30%;font-size:13px;padding:10px 4px}
+ .pers-grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}}
+
 </style></head><body>
 <header>
  <div class="hero">
@@ -370,7 +415,7 @@ header,main,footer{max-width:1060px}
   <div class="face front" id="faceFront"></div>
   <div class="face back" id="faceBack"></div>
  </div></div>
- <div class="flash-meta"><span id="flashInfo"></span><span id="stats"></span></div>
+ <div class="flash-meta"><span id="flashInfo"></span><button class="btn" id="saveCardBtn" style="padding:7px 14px;min-height:40px">☆ Lưu sổ tay</button><span id="stats"></span></div>
  <div class="flash-actions">
   <div class="row">
    <button class="btn big bad" id="unknownBtn">✗ Chưa thuộc</button>
@@ -398,6 +443,63 @@ header,main,footer{max-width:1060px}
  <h2><span class="seal">溫</span>Ôn ngắt quãng <small>HỘP TỪ SAI</small></h2>
  <p class="lead">Từ chưa thuộc tụ về đây. Ôn lại bằng flashcard hộp ôn lại hoặc quiz, thuộc rồi sẽ tự rời hộp.</p>
  <div class="card" id="reviewBox"></div>
+</section>
+
+
+<section id="tab-personal">
+ <h2><span class="seal">個</span>Cá nhân hoá <small>LỘ TRÌNH · SỔ TAY · TIẾN ĐỘ</small></h2>
+ <p class="lead">Góc học riêng của Blaz: kế hoạch theo mục tiêu TOCFL, ôn ngắt quãng đúng lịch, sổ tay từ vựng và ngữ pháp, widget hôm nay và tiến độ học. Tất cả lưu trên trình duyệt này.</p>
+ <div class="pers-sub" id="persSub"></div>
+
+ <div class="pers-pane" id="pane-widget">
+  <div class="pers-grid" id="widgetGrid"></div>
+  <div class="card"><b>學 Việc nên làm ngay</b><ul class="task-list" id="todayTasks"></ul></div>
+ </div>
+
+ <div class="pers-pane" id="pane-plan">
+  <div class="card"><b>路 Lộ trình cá nhân</b>
+   <div class="plan-form">
+    <label>Mục tiêu TOCFL<select id="planLevel">
+     <option value="A1">Band A · Level 1 (A1)</option>
+     <option value="A2">Band A · Level 2 (A2)</option></select></label>
+    <label>Ngày thi dự kiến<input type="date" id="planExam"></label>
+    <label>Phút học mỗi ngày<input type="number" id="planMins" min="5" max="300" step="5"></label>
+   </div>
+   <div id="planOut"></div>
+  </div>
+  <div class="card"><b>今 Kế hoạch hôm nay</b><ul class="task-list" id="planTasks"></ul></div>
+ </div>
+
+ <div class="pers-pane" id="pane-srs">
+  <div class="card" id="srsBox"></div>
+ </div>
+
+ <div class="pers-pane" id="pane-notebook">
+  <div class="row"><input type="search" id="noteQ" placeholder="Tìm trong sổ tay: chữ, pinyin, nghĩa, ghi chú…"></div>
+  <div class="row">
+   <button class="btn red big" id="noteFlash">學 Flashcard sổ tay</button>
+   <button class="btn gold big" id="noteQuiz">試 Quiz sổ tay</button>
+  </div>
+  <p class="dict-count" id="noteCount"></p>
+  <div id="noteOut"></div>
+ </div>
+
+ <div class="pers-pane" id="pane-grammar">
+  <p class="lead">Mẫu ngữ pháp Band A tự soạn: cấu trúc, ví dụ phồn thể kèm pinyin và nghĩa. Đánh dấu đã học, lưu mẫu khó vào sổ tay để ôn.</p>
+  <p class="dict-count" id="gramCount"></p>
+  <div id="gramOut"></div>
+ </div>
+
+ <div class="pers-pane" id="pane-progress">
+  <div class="row">
+   <button class="btn gold" id="chart7">7 ngày</button>
+   <button class="btn" id="chart30">30 ngày</button>
+  </div>
+  <div class="card"><b>進 Lượt học theo ngày</b><div class="chart" id="progChart"></div>
+  <p class="mut" id="progSummary"></p></div>
+  <div class="card"><b>級 Tiến độ theo cấp và bài</b><div id="progLevels"></div></div>
+  <div class="card"><b>試 Quiz gần đây</b><div id="quizHistOut"></div></div>
+ </div>
 </section>
 
 <section id="tab-dict">
@@ -449,7 +551,7 @@ function streak(){let n=0;const d=new Date();if(!days[todayKey()])d.setDate(d.ge
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>';
 const SHUF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>';
 const REP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
-function save(){store.set("known",[...known]);store.set("wrong",[...wrong]);renderStats();renderLevels();renderLessonGrid();renderNavBadge()}
+function save(){store.set("known",[...known]);store.set("wrong",[...wrong]);renderStats();renderLevels();renderLessonGrid();renderNavBadge();renderDueBadge()}
 let zhVoice=null;
 function pickVoice(){try{const vs=speechSynthesis.getVoices();zhVoice=vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}catch(e){}}
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
@@ -480,14 +582,15 @@ function renderStats(){
    <div class="stat"><b>14</b><span>bài học Band A</span></div>
    <div class="stat"><b>${DATA.radicals.length}</b><span>bộ thủ cơ bản</span></div>`;
  const s=$("stats");if(s)s.textContent=`Đã thuộc ${known.size}/${DATA.words.length} từ · hộp ôn lại ${wrong.size} từ`}
-const TABS=[["levels","級","Cấp bậc"],["lessons","課","Bài học"],["flash","卡","Flashcard"],["quiz","試","Quiz"],["review","溫","Ôn lại"],["dict","典","Từ điển"],["pinyin","音","Pinyin"],["radicals","部","Bộ thủ"],["shadow","影","Shadowing"]];
-$("nav").innerHTML=TABS.map(([k,z,n],i)=>`<button data-t="${k}" title="${n}" aria-label="${n}" class="${i===0?"on":""}"><span class="nz">${z}</span><span class="nl">${n}</span>${k==="review"?'<span class="cnt-badge" id="reviewBadge" hidden></span>':""}</button>`).join("");
+const TABS=[["levels","級","Cấp bậc"],["lessons","課","Bài học"],["flash","卡","Flashcard"],["quiz","試","Quiz"],["review","溫","Ôn lại"],["personal","個","Cá nhân hoá"],["dict","典","Từ điển"],["pinyin","音","Pinyin"],["radicals","部","Bộ thủ"],["shadow","影","Shadowing"]];
+$("nav").innerHTML=TABS.map(([k,z,n],i)=>`<button data-t="${k}" title="${n}" aria-label="${n}" class="${i===0?"on":""}"><span class="nz">${z}</span><span class="nl">${n}</span>${k==="review"?'<span class="cnt-badge" id="reviewBadge" hidden></span>':k==="personal"?'<span class="cnt-badge" id="dueBadge" hidden></span>':""}</button>`).join("");
 function renderNavBadge(){const b=$("reviewBadge");if(!b)return;b.hidden=!wrong.size;b.textContent=wrong.size}
 let curTab="levels";
 function goTab(k){curTab=k;store.set("tab",k);
  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===k));
  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+k));
  if(k==="review")renderReview();
+ if(k==="personal")goPers(persCur);
  const main=document.querySelector("main");
  if(window.scrollY>main.offsetTop)window.scrollTo({top:main.offsetTop-8,behavior:"smooth"});
  const on=document.querySelector("nav button.on");if(on)on.scrollIntoView({block:"nearest",behavior:"smooth"})}
@@ -497,7 +600,7 @@ $("continueBtn").onclick=()=>{if(wrong.size){$("flashSel").value="__wrong";build
 $("togglePy").onchange=e=>document.body.classList.toggle("hidepy",!e.target.checked);
 const lessons=[...new Set(DATA.words.map(w=>w.lesson))];
 const opts=lessons.map(l=>`<option>${l}</option>`).join("");
-$("lessonSel").innerHTML=opts;$("flashSel").innerHTML=`<option value="">Tất cả từ</option><option value="__wrong">Hộp ôn lại</option>`+opts;
+$("lessonSel").innerHTML=opts;$("flashSel").innerHTML=`<option value="">Tất cả từ</option><option value="__wrong">Hộp ôn lại</option><option value="__note">Sổ tay từ vựng</option><option value="__due">Đến hạn ôn hôm nay</option>`+opts;
 function renderLessonGrid(){$("lessonGrid").innerHTML=lessons.map((l,i)=>{
  const pool=DATA.words.filter(w=>w.lesson===l),done=pool.filter(w=>known.has(w.w)).length;
  const pct=Math.round(100*done/pool.length);
@@ -510,7 +613,7 @@ $("lessonGrid").onclick=e=>{const t=e.target.closest("[data-l]");if(!t)return;
  $("lessonSel").value=t.dataset.l;store.set("lesson",t.dataset.l);renderLesson();
  $("flashSel").value=t.dataset.l;buildDeck();
  $("lessonWords").scrollIntoView({behavior:"smooth",block:"start"})};
-function wordRow(w){return `<div class="word"><div class="z">${w.w}</div><div style="flex:1"><span class="p">${w.p}</span> · ${w.v}<small>${w.e} · ${w.lesson} · ${w.level}${known.has(w.w)?' · <span class="known-tag">✓ đã thuộc</span>':""}</small></div><button class="spk" aria-label="Nghe ${w.w}" onclick="speak('${w.w}')">${SPK}</button></div>`}
+function wordRow(w){return `<div class="word"><div class="z">${w.w}</div><div style="flex:1"><span class="p">${w.p}</span> · ${w.v}<small>${w.e} · ${w.lesson} · ${w.level}${known.has(w.w)?' · <span class="known-tag">✓ đã thuộc</span>':""}</small></div><button class="star-btn ${notebook[w.w]?"saved":""}" aria-label="Lưu ${w.w} vào sổ tay" title="Lưu sổ tay" onclick="toggleNote('${w.w}')">${notebook[w.w]?"★":"☆"}</button><button class="spk" aria-label="Nghe ${w.w}" onclick="speak('${w.w}')">${SPK}</button></div>`}
 function renderLesson(){$("lessonWords").innerHTML=DATA.words.filter(w=>w.lesson===$("lessonSel").value).map(wordRow).join("")}
 $("lessonSel").onchange=()=>{store.set("lesson",$("lessonSel").value);renderLesson()};
 {const lastL=store.get("lesson","");if(lessons.includes(lastL))$("lessonSel").value=lastL}
@@ -520,22 +623,23 @@ let deck=[],di=0,flipped=false;
 $("shuffleBtn").innerHTML=SHUF+" Xáo thẻ";
 $("listenBtn").innerHTML=SPK+" Nghe";
 function buildDeck(keepIdx){const v=$("flashSel").value;store.set("flashSel",v);
- deck=v==="__wrong"?DATA.words.filter(w=>wrong.has(w.w)):v?DATA.words.filter(w=>w.lesson===v):[...DATA.words];
+ deck=v==="__wrong"?DATA.words.filter(w=>wrong.has(w.w)):v==="__note"?DATA.words.filter(w=>notebook[w.w]):v==="__due"?dueWords():v?DATA.words.filter(w=>w.lesson===v):[...DATA.words];
  di=keepIdx?Math.min(store.get("flashIdx",0),Math.max(deck.length-1,0)):0;flipped=false;showCard()}
 function showCard(){const w=deck[di];
  $("flashInner").classList.toggle("flipped",flipped);
- $("faceFront").innerHTML=!w?`<div class="vi">Hộp ôn lại trống. Giỏi lắm!</div><div class="hint">好棒！hǎobàng</div>`
+ $("faceFront").innerHTML=!w?`<div class="vi">Bộ thẻ này đang trống.</div><div class="hint">好棒！hǎobàng</div>`
   :`<span class="seal corner">${w.level}</span><div class="hanzi">${w.w}</div><div class="py">${w.p}</div><div class="hint">Bấm thẻ để lật xem nghĩa · 翻卡</div>`;
  $("faceBack").innerHTML=!w?`<div class="vi">Tiếp tục học bài mới thôi.</div>`
   :`<span class="seal corner">${w.level}</span><div class="hanzi" style="font-size:clamp(44px,10vw,64px)">${w.w}</div><div class="py">${w.p}</div><div class="vi">${w.v}</div><div class="ex">${w.e}</div>`;
  $("flashInfo").textContent=w?`Thẻ ${di+1}/${deck.length} · ${w.lesson} · ${w.level}${known.has(w.w)?" · ✓ đã thuộc":wrong.has(w.w)?" · trong hộp ôn lại":""}`:"";
+ const sb=$("saveCardBtn");if(sb){sb.textContent=w&&notebook[w.w]?"★ Đã lưu sổ tay":"☆ Lưu sổ tay";sb.disabled=!w}
  store.set("flashIdx",di)}
 $("flashInner").onclick=()=>{flipped=!flipped;showCard()};
 $("flashSel").onchange=buildDeck;
 $("shuffleBtn").onclick=()=>{deck.sort(()=>Math.random()-.5);di=0;flipped=false;showCard()};
 $("listenBtn").onclick=()=>deck[di]&&speak(deck[di].w);
 function mark(ok){const w=deck[di];if(!w)return;
- if(ok){known.add(w.w);wrong.delete(w.w)}else{wrong.add(w.w);known.delete(w.w)}
+ recordResult(w,ok);
  bumpToday();save();
  if($("flashSel").value==="__wrong"&&ok){deck=deck.filter(x=>x.w!==w.w);if(di>=deck.length)di=0}
  else di=(di+1)%Math.max(deck.length,1);
@@ -572,7 +676,7 @@ document.addEventListener("keydown",e=>{
  }});
 /* quiz */
 let qScore=0,qTotal=0;
-function quiz(mode){const w=DATA.words[Math.floor(Math.random()*DATA.words.length)];
+function quiz(mode,poolWords){const src=poolWords&&poolWords.length>=4?poolWords:DATA.words;const w=src[Math.floor(Math.random()*src.length)];
  const pool=DATA.words.filter(x=>x.w!==w.w).sort(()=>Math.random()-.5).slice(0,3);
  const choices=[w,...pool].sort(()=>Math.random()-.5);
  $("quizBox").innerHTML=`<div class="quiz-top"><span>${mode==="mean"?"Quiz nghĩa":"Quiz nghe"} · ${w.lesson}</span><span>Điểm phiên: <b>${qScore}/${qTotal}</b>${qTotal?` (${Math.round(100*qScore/qTotal)}%)`:""}</span></div>`
@@ -588,11 +692,11 @@ function quiz(mode){const w=DATA.words[Math.floor(Math.random()*DATA.words.lengt
    $("quizBox").querySelectorAll(".opt").forEach(x=>{x.disabled=true;
      if(x.dataset.w===w.w)x.classList.add("right")});
    if(!right)b.classList.add("wrong");
-   if(right){qScore++;known.add(w.w);wrong.delete(w.w)}else{wrong.add(w.w);known.delete(w.w)}
+   if(right)qScore++;recordResult(w,right);logQuiz(mode,w,right);
    bumpToday();save();
    $("qFb").innerHTML=(right?"✓ Đúng! ":"✗ Chưa đúng. ")+`<b class="zh">${w.w}</b> ${w.p} — ${w.v}. <span class="zh">${w.e}</span>`;
    speak(w.w);
-   setTimeout(()=>quiz(mode),right?1200:2400)})}
+   setTimeout(()=>quiz(mode,poolWords),right?1200:2400)})}
 $("quizMean").onclick=()=>quiz("mean");$("quizListen").onclick=()=>quiz("listen");
 /* review */
 function renderReview(){const list=DATA.words.filter(w=>wrong.has(w.w));
@@ -723,6 +827,216 @@ $("tones").innerHTML=["mā 媽","má 麻","mǎ 馬","mà 罵","ma 嗎"].map(x=>c
 $("radGrid").innerHTML=DATA.radicals.map(r=>`<div class="tile rad"><div class="z">${r.r}</div><div class="py">${r.p}</div><small>bộ ${r.v}</small>${r.form&&r.form!==r.r?`<small class="form">dạng biến thể: ${r.form}</small>`:""}<small>Ví dụ: ${r.ex}</small><button class="spk" aria-label="Nghe bộ ${r.r}" onclick="speak('${r.r}')">${SPK}</button></div>`).join("");
 /* shadowing */
 $("shadowOut").innerHTML=DATA.shadow.map((s,i)=>`<div class="card"><div class="shadow-z">${s.z}</div><div class="shadow-p">${s.p}</div><p class="mut">${s.v}</p><button class="btn gold" onclick="speak(DATA.shadow[${i}].z)">${SPK} Nghe</button> <button class="btn" onclick="speak(DATA.shadow[${i}].z);setTimeout(()=>speak(DATA.shadow[${i}].z),2600)">${REP} Nghe 2 lần</button></div>`).join("");
-renderLevels();renderStats();renderNavBadge();
+
+/* ===== cá nhân hoá: lộ trình, SRS, sổ tay, ngữ pháp, widget, tiến độ ===== */
+let plan=Object.assign({level:"A1",exam:"",mins:30},store.get("plan",{}));
+let srs=store.get("srs",{});           // {word:{stage,due:"yyyy-mm-dd"}}
+let notebook=store.get("notebook",{}); // {word:{note,ts}}
+let gramDone=new Set(store.get("gramDone",[]));
+let gramSaved=new Set(store.get("gramSaved",[]));
+let quizHist=store.get("quizHist",[]);
+const SRS_GAPS=[1,3,7,14,30];
+const dayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const addDays=(n,from)=>{const d=from?new Date(from+"T12:00:00"):new Date();d.setDate(d.getDate()+n);return dayKey(d)};
+function recordResult(w,ok){
+ if(ok){known.add(w.w);wrong.delete(w.w);
+  const cur=srs[w.w];
+  if(cur){const stage=Math.min(cur.stage+1,SRS_GAPS.length-1);
+   if(cur.stage>=SRS_GAPS.length-1)delete srs[w.w];
+   else srs[w.w]={stage,due:addDays(SRS_GAPS[stage])}}
+  else srs[w.w]={stage:1,due:addDays(SRS_GAPS[1])};
+ }else{wrong.add(w.w);known.delete(w.w);
+  srs[w.w]={stage:0,due:addDays(SRS_GAPS[0])}}
+ store.set("srs",srs)}
+function dueWords(){const t=todayKey();
+ return DATA.words.filter(w=>(srs[w.w]&&srs[w.w].due<=t)||(wrong.has(w.w)&&!srs[w.w]))}
+function renderDueBadge(){const b=$("dueBadge");if(!b)return;const n=dueWords().length;
+ b.hidden=!n;b.textContent=n}
+function logQuiz(mode,w,ok){quizHist.unshift({d:todayKey(),mode,w:w.w,p:w.p,v:w.v,ok});
+ quizHist=quizHist.slice(0,50);store.set("quizHist",quizHist)}
+function toggleNote(word){
+ if(notebook[word])delete notebook[word];
+ else notebook[word]={note:"",ts:Date.now()};
+ store.set("notebook",notebook);
+ renderLesson();renderDict();showCard();
+ if(curTab==="personal")renderNotebook()}
+$("saveCardBtn").onclick=()=>{const w=deck[di];if(w)toggleNote(w.w)};
+const GRAMMAR=[
+ ["是 shì — là","Chủ ngữ + 是 + danh từ","我是學生。","wǒ shì xuéshēng.","Tôi là học sinh."],
+ ["有 yǒu — có","Chủ ngữ + 有 + tân ngữ","我有一個哥哥。","wǒ yǒu yí ge gēge.","Tôi có một anh trai."],
+ ["在 zài — ở, đang","Chủ ngữ + 在 + nơi chốn","他在學校。","tā zài xuéxiào.","Anh ấy ở trường."],
+ ["嗎 ma — hỏi có/không","Câu trần thuật + 嗎？","你喜歡台灣嗎？","nǐ xǐhuān Táiwān ma?","Bạn thích Đài Loan không?"],
+ ["呢 ne — còn … thì sao","Danh từ + 呢？","我很好，你呢？","wǒ hěn hǎo, nǐ ne?","Tôi khỏe, còn bạn?"],
+ ["不 bù — phủ định hiện tại/tương lai","不 + động từ/tính từ","我不喝咖啡。","wǒ bù hē kāfēi.","Tôi không uống cà phê."],
+ ["沒 méi — phủ định quá khứ/có","沒(有) + động từ","我沒吃早餐。","wǒ méi chī zǎocān.","Tôi chưa ăn sáng."],
+ ["了 le — đã, hoàn thành/thay đổi","Động từ + 了","他去學校了。","tā qù xuéxiào le.","Anh ấy đi học rồi."],
+ ["過 guò — từng trải qua","Động từ + 過","我去過台北。","wǒ qùguò Táiběi.","Tôi từng đi Đài Bắc."],
+ ["想 xiǎng — muốn, nghĩ","想 + động từ","我想學中文。","wǒ xiǎng xué Zhōngwén.","Tôi muốn học tiếng Trung."],
+ ["要 yào — muốn, cần, sắp","要 + động từ/danh từ","我要一杯茶。","wǒ yào yì bēi chá.","Tôi muốn một ly trà."],
+ ["會 huì — biết làm, sẽ","會 + động từ","她會說中文。","tā huì shuō Zhōngwén.","Cô ấy biết nói tiếng Trung."],
+ ["能 néng — có thể","能 + động từ","你能幫我嗎？","nǐ néng bāng wǒ ma?","Bạn giúp tôi được không?"],
+ ["的 de — sở hữu, bổ nghĩa","Người/vật + 的 + danh từ","這是我的書。","zhè shì wǒ de shū.","Đây là sách của tôi."],
+ ["比 bǐ — so sánh hơn","A + 比 + B + tính từ","今天比昨天熱。","jīntiān bǐ zuótiān rè.","Hôm nay nóng hơn hôm qua."],
+ ["因為…所以… — vì… nên…","因為 + lý do，所以 + kết quả","因為下雨，所以我沒去。","yīnwèi xiàyǔ, suǒyǐ wǒ méi qù.","Vì trời mưa nên tôi không đi."],
+ ["如果…就… — nếu… thì…","如果 + điều kiện，就 + kết quả","如果有時間，我就去夜市。","rúguǒ yǒu shíjiān, wǒ jiù qù yèshì.","Nếu có thời gian, tôi sẽ đi chợ đêm."],
+ ["把 bǎ — đưa tân ngữ lên trước (cơ bản)","Chủ ngữ + 把 + tân ngữ + động từ + bổ ngữ","請把書給我。","qǐng bǎ shū gěi wǒ.","Làm ơn đưa sách cho tôi."],
+ ["正在 zhèngzài — đang làm gì","正在 + động từ","我正在學中文。","wǒ zhèngzài xué Zhōngwén.","Tôi đang học tiếng Trung."],
+ ["一點 yìdiǎn — một chút","Tính từ/động từ + 一點","請說慢一點。","qǐng shuō màn yìdiǎn.","Nói chậm một chút nhé."]];
+const PERS_TABS=[["widget","窗","Widget"],["plan","路","Lộ trình"],["srs","溫","Ôn tập"],
+ ["notebook","詞","Sổ tay từ vựng"],["grammar","法","Sổ tay ngữ pháp"],["progress","進","Tiến độ học"]];
+let persCur=store.get("persTab","widget");
+$("persSub").innerHTML=PERS_TABS.map(([k,z,n])=>
+ `<button data-p="${k}" class="${k===persCur?"on":""}"><span class="nz">${z}</span>${n}</button>`).join("");
+$("persSub").onclick=e=>{const b=e.target.closest("button");if(b)goPers(b.dataset.p)};
+function goPers(k){persCur=k;store.set("persTab",k);
+ document.querySelectorAll("#persSub button").forEach(x=>x.classList.toggle("on",x.dataset.p===k));
+ document.querySelectorAll(".pers-pane").forEach(x=>x.classList.toggle("on",x.id==="pane-"+k));
+ renderPersonal()}
+function nextLesson(){return lessons.find(l=>DATA.words.some(w=>w.lesson===l&&!known.has(w.w)))}
+function todayTaskItems(){
+ const due=dueWords().length,nl=nextLesson(),td=days[todayKey()]||0;
+ const items=[];
+ if(due)items.push(["溫",`Ôn ${due} từ đến hạn hôm nay`,"Ôn ngắt quãng trước, từ sai quay lại đúng lịch 1/3/7 ngày.",
+  `<button class="btn red" onclick="startDueFlash()">Ôn ngay</button>`]);
+ if(nl)items.push(["課",`Học ${nl}`,`${DATA.words.filter(w=>w.lesson===nl&&!known.has(w.w)).length} từ chưa thuộc trong bài này.`,
+  `<button class="btn gold" onclick="startLessonFlash('${nl}')">Học bài</button>`]);
+ items.push(["試","Làm một lượt quiz nghe","Luyện phản xạ nghe kiểu đề TOCFL, sai tự vào hộp ôn.",
+  `<button class="btn" onclick="goTab('quiz');quiz('listen')">Quiz nghe</button>`]);
+ items.push(["影","Shadowing 3 câu","Nghe và đọc to theo, luyện nói cho ngày sang Đài.",
+  `<button class="btn" onclick="goTab('shadow')">Đọc theo</button>`]);
+ if(td<GOAL)items.push(["今",`Mục tiêu hôm nay ${td}/${GOAL} lượt`,`Còn ${GOAL-td} lượt flashcard/quiz nữa là đạt.`,
+  `<button class="btn" onclick="goTab('flash')">Học tiếp</button>`]);
+ return items}
+const taskHtml=items=>items.map(([z,t,d,btn])=>
+ `<li><span class="tz">${z}</span><div><b>${t}</b><small>${d}</small></div>${btn}</li>`).join("");
+function startDueFlash(){$("flashSel").value="__due";buildDeck();goTab("flash")}
+function startLessonFlash(l){$("flashSel").value=l;$("lessonSel").value=l;renderLesson();buildDeck();goTab("flash")}
+function renderWidget(){
+ const due=dueWords().length,nl=nextLesson(),td=days[todayKey()]||0;
+ const a1=DATA.words.filter(w=>w.level==="A1"),a1done=a1.filter(w=>known.has(w.w)).length;
+ $("widgetGrid").innerHTML=`
+  <button class="widget-card" onclick="goTab('flash')"><span class="wz">火 Chuỗi ngày</span><b>🔥 ${streak()} ngày</b><span>Học đều mỗi ngày, đèn lồng không tắt.</span></button>
+  <button class="widget-card" onclick="goTab('flash')"><span class="wz">今 Hôm nay</span><b>${Math.min(td,GOAL)}/${GOAL} lượt</b><span>${td>=GOAL?"Đạt mục tiêu rồi, giỏi lắm!":"Mục tiêu "+plan.mins+" phút học hôm nay."}</span><div class="bar"><i style="width:${Math.min(100,100*td/GOAL)}%"></i></div></button>
+  <button class="widget-card" onclick="startDueFlash()"><span class="wz">溫 Đến hạn ôn</span><b>${due} từ</b><span>${due?"Bấm để ôn ngay bằng flashcard.":"Không có từ đến hạn, học bài mới thôi."}</span></button>
+  <button class="widget-card" onclick="${nl?`startLessonFlash('${nl}')`:"goTab('lessons')"}"><span class="wz">課 Bài đang dở</span><b style="font-size:19px">${nl||"Thuộc hết 14 bài"}</b><span>Bấm vào học tiếp đúng bài.</span></button>
+  <button class="widget-card" onclick="goPers('plan')"><span class="wz">級 Cấp hiện tại</span><b>Band A · L1 ${Math.round(100*a1done/a1.length)}%</b><span>Đã thuộc ${a1done}/${a1.length} từ Level 1. Mục tiêu: ${plan.level==="A1"?"Level 1":"Level 2"}.</span><div class="bar"><i style="width:${Math.round(100*a1done/a1.length)}%"></i></div></button>
+  <button class="widget-card" onclick="goPers('notebook')"><span class="wz">詞 Sổ tay</span><b>${Object.keys(notebook).length} từ</b><span>Từ yêu thích/khó đã lưu, bấm để ôn riêng.</span></button>`;
+ $("todayTasks").innerHTML=taskHtml(todayTaskItems())}
+function renderPlan(){
+ $("planLevel").value=plan.level;$("planExam").value=plan.exam||"";$("planMins").value=plan.mins;
+ const pool=plan.level==="A1"?DATA.words.filter(w=>w.level==="A1"):DATA.words;
+ const remain=pool.filter(w=>!known.has(w.w));
+ const lessonsLeft=[...new Set(remain.map(w=>w.lesson))];
+ let html=`<p class="mut" style="margin-top:14px">Mục tiêu <b style="color:var(--gold2)">${plan.level==="A1"?"Band A Level 1":"Band A Level 2"}</b>:
+  đã thuộc ${pool.length-remain.length}/${pool.length} từ Baonese, còn <b style="color:var(--gold2)">${remain.length} từ</b>
+  trong ${lessonsLeft.length} bài. Học ${plan.mins} phút/ngày.</p>`;
+ if(plan.exam){
+  const ms=new Date(plan.exam+"T12:00:00")-new Date(todayKey()+"T12:00:00");
+  const dleft=Math.round(ms/86400000);
+  if(dleft>0){const weeks=Math.max(1,Math.ceil(dleft/7));
+   html+=`<div class="pers-grid">
+    <div class="widget-card" style="cursor:default"><span class="wz">日 Còn lại</span><b>${dleft} ngày</b><span>≈ ${weeks} tuần tới ngày thi dự kiến.</span></div>
+    <div class="widget-card" style="cursor:default"><span class="wz">詞 Từ mới/ngày</span><b>${Math.ceil(remain.length/dleft)} từ</b><span>Chia đều ${remain.length} từ còn lại cho ${dleft} ngày.</span></div>
+    <div class="widget-card" style="cursor:default"><span class="wz">課 Bài/tuần</span><b>${Math.ceil(lessonsLeft.length/weeks)} bài</b><span>${lessonsLeft.length} bài chưa thuộc hết trong ${weeks} tuần.</span></div>
+    <div class="widget-card" style="cursor:default"><span class="wz">時 Tổng giờ</span><b>${Math.round(dleft*plan.mins/60)} giờ</b><span>${plan.mins} phút × ${dleft} ngày tới ngày thi.</span></div></div>`;
+  }else html+=`<p class="mut">Ngày thi đã qua hoặc là hôm nay, chọn lại ngày dự kiến nhé.</p>`;
+ }else html+=`<p class="mut">Chọn ngày thi dự kiến để Baonese tính số từ mới mỗi ngày và bài mỗi tuần.</p>`;
+ const nl=nextLesson();
+ html+=`<p class="mut">Thứ tự gợi ý: ${lessonsLeft.length?lessonsLeft.join(" → "):"thuộc hết rồi, chuyển sang ôn ngắt quãng và quiz nghe."}</p>`;
+ $("planOut").innerHTML=html;
+ $("planTasks").innerHTML=taskHtml(todayTaskItems())}
+$("planLevel").onchange=e=>{plan.level=e.target.value;store.set("plan",plan);renderPlan()};
+$("planExam").onchange=e=>{plan.exam=e.target.value;store.set("plan",plan);renderPlan()};
+$("planMins").onchange=e=>{plan.mins=Math.max(5,+e.target.value||30);store.set("plan",plan);renderPlan()};
+function renderSrs(){
+ const due=dueWords(),t=todayKey();
+ const upcoming=DATA.words.filter(w=>srs[w.w]&&srs[w.w].due>t)
+  .sort((a,b)=>srs[a.w].due<srs[b.w].due?-1:1).slice(0,12);
+ const stageName=s=>["mới sai · quay lại sau 1 ngày","đang nhớ · sau 3 ngày","khá chắc · sau 7 ngày","chắc · sau 14 ngày","rất chắc · sau 30 ngày"][s]||"";
+ $("srsBox").innerHTML=`<p><b style="color:var(--gold2);font-size:20px">${due.length} từ đến hạn hôm nay</b>
+  <span class="mut"> · hộp ôn lại ${wrong.size} từ · đang theo lịch ${Object.keys(srs).length} từ.
+  Sai quay lại sau 1 ngày, thuộc tiếp thì giãn 3 → 7 → 14 → 30 ngày.</span></p>
+  <div class="row"><button class="btn red big" onclick="startDueFlash()" ${due.length?"":"disabled"}>Ôn flashcard đến hạn</button>
+  <button class="btn gold big" onclick="goTab('quiz');quiz('mean')">Quiz ngay</button></div>`
+  +(due.length?due.map(wordRow).join(""):`<p class="mut">Hôm nay không có từ đến hạn. Học bài mới hoặc làm quiz nghe nhé.</p>`)
+  +(upcoming.length?`<p style="margin-top:18px"><b>Sắp đến hạn</b></p>`+upcoming.map(w=>
+   `<div class="word"><div class="z">${w.w}</div><div style="flex:1"><span class="p">${w.p}</span> · ${w.v}
+    <small>Đến hạn ${srs[w.w].due} · ${stageName(srs[w.w].stage)}</small></div>
+    <button class="spk" aria-label="Nghe ${w.w}" onclick="speak('${w.w}')">${SPK}</button></div>`).join(""):"")}
+function renderNotebook(){
+ const q=norm($("noteQ").value.trim());
+ const list=DATA.words.filter(w=>notebook[w.w]&&
+  (!q||norm(w.w+" "+w.p+" "+w.v+" "+(notebook[w.w].note||"")).includes(q)));
+ $("noteCount").textContent=`Sổ tay có ${Object.keys(notebook).length} từ`+(q?` · khớp tìm kiếm ${list.length} từ`:"")
+  +" · bấm ☆ ở flashcard, bài học hoặc từ điển để lưu thêm";
+ $("noteOut").innerHTML=list.length?list.map(w=>
+  `<div class="word"><div class="z">${w.w}</div><div style="flex:1"><span class="p">${w.p}</span> · ${w.v}
+   <small>${w.e} · ${w.lesson} · ${w.level}</small>
+   <input type="text" class="note-in" data-note="${w.w}" placeholder="Ghi chú của Blaz cho từ này…"
+    value="${(notebook[w.w].note||"").replace(/"/g,"&quot;")}"></div>
+   <button class="star-btn saved" aria-label="Bỏ lưu ${w.w}" onclick="toggleNote('${w.w}')">★</button>
+   <button class="spk" aria-label="Nghe ${w.w}" onclick="speak('${w.w}')">${SPK}</button></div>`).join("")
+  :`<div class="card"><p class="mut">Sổ tay đang trống hoặc không khớp tìm kiếm. Gặp từ khó cứ bấm ☆ để lưu vào đây.</p></div>`;
+ $("noteOut").querySelectorAll("[data-note]").forEach(inp=>inp.onchange=()=>{
+  if(notebook[inp.dataset.note]){notebook[inp.dataset.note].note=inp.value;store.set("notebook",notebook)}})}
+$("noteQ").oninput=renderNotebook;
+$("noteFlash").onclick=()=>{$("flashSel").value="__note";buildDeck();goTab("flash")};
+$("noteQuiz").onclick=()=>{const pool=DATA.words.filter(w=>notebook[w.w]);goTab("quiz");if(pool.length>=4)quiz("mean",pool);else $("quizBox").innerHTML=`<p class="mut">Sổ tay cần ít nhất 4 từ để quiz riêng, hiện có ${pool.length} từ. Lưu thêm từ khó bằng nút ☆ nhé.</p>`};
+function renderGrammar(){
+ $("gramCount").textContent=`Đã học ${gramDone.size}/${GRAMMAR.length} mẫu · đã lưu sổ tay ${gramSaved.size} mẫu`;
+ $("gramOut").innerHTML=GRAMMAR.map((g,i)=>`
+  <div class="card gram-card"><h3><span class="zh">${g[0].split(" — ")[0]}</span> — ${g[0].split(" — ")[1]||""}
+   ${gramDone.has(i)?'<span class="known-tag" style="color:var(--ok)">✓ đã học</span>':""}</h3>
+   <div class="gram-struct">${g[1]}</div>
+   <div class="gram-ex"><span class="zh">${g[2]}</span> <span class="gp">${g[3]}</span>
+   <small>${g[4]}</small></div>
+   <div class="gram-actions">
+    <button class="btn gold" onclick="speak('${g[2]}')">${SPK} Nghe ví dụ</button>
+    <button class="btn ${gramDone.has(i)?"ok":""}" onclick="toggleGram(${i},'done')">${gramDone.has(i)?"✓ Đã học":"Đánh dấu đã học"}</button>
+    <button class="btn" onclick="toggleGram(${i},'saved')">${gramSaved.has(i)?"★ Đã lưu sổ tay":"☆ Lưu sổ tay"}</button>
+   </div></div>`).join("")}
+function toggleGram(i,kind){
+ const set=kind==="done"?gramDone:gramSaved;
+ set.has(i)?set.delete(i):set.add(i);
+ store.set(kind==="done"?"gramDone":"gramSaved",[...set]);renderGrammar()}
+let chartDays=7;
+$("chart7").onclick=()=>{chartDays=7;renderProgress()};
+$("chart30").onclick=()=>{chartDays=30;renderProgress()};
+function renderProgress(){
+ $("chart7").classList.toggle("gold",chartDays===7);
+ $("chart30").classList.toggle("gold",chartDays===30);
+ const cols=[];let max=1,total=0;
+ for(let i=chartDays-1;i>=0;i--){const k=addDays(-i),v=days[k]||0;
+  cols.push([k,v]);max=Math.max(max,v);total+=v}
+ $("progChart").innerHTML=cols.map(([k,v])=>{
+  const d=new Date(k+"T12:00:00");
+  return `<div class="col ${k===todayKey()?"today":""}"><b>${v||""}</b>
+   <i style="height:${Math.max(3,Math.round(105*v/max))}px"></i>
+   <small>${chartDays===7?["CN","T2","T3","T4","T5","T6","T7"][d.getDay()]:d.getDate()+"/"+(d.getMonth()+1)}</small></div>`}).join("");
+ $("progSummary").textContent=`${chartDays} ngày qua: ${total} lượt học · chuỗi hiện tại ${streak()} ngày · hôm nay ${days[todayKey()]||0}/${GOAL} lượt.`;
+ const lvlHtml=["A1","A2"].map(lv=>{
+  const pool=DATA.words.filter(w=>w.level===lv),done=pool.filter(w=>known.has(w.w)).length;
+  return `<p class="mut" style="margin:12px 0 2px"><b style="color:var(--cream)">Band A ${lv==="A1"?"Level 1":"Level 2"}</b>
+   · đã thuộc ${done}/${pool.length} (${Math.round(100*done/pool.length)}%)</p>
+   <div class="bar"><i style="width:${Math.round(100*done/pool.length)}%"></i></div>`}).join("");
+ const lessonHtml=lessons.map(l=>{
+  const pool=DATA.words.filter(w=>w.lesson===l),done=pool.filter(w=>known.has(w.w)).length;
+  return `<p class="mut" style="margin:10px 0 2px">${l} · ${done}/${pool.length} (${Math.round(100*done/pool.length)}%)</p>
+   <div class="bar"><i style="width:${Math.round(100*done/pool.length)}%"></i></div>`}).join("");
+ $("progLevels").innerHTML=lvlHtml+
+  `<p class="mut" style="margin-top:14px">Tổng: đã thuộc ${known.size}/${DATA.words.length} từ ·
+   chưa thuộc ${DATA.words.length-known.size} từ · trong hộp ôn ${wrong.size} từ ·
+   đến hạn hôm nay ${dueWords().length} từ · sổ tay ${Object.keys(notebook).length} từ ·
+   ngữ pháp đã học ${gramDone.size}/${GRAMMAR.length} mẫu.</p>`+lessonHtml;
+ $("quizHistOut").innerHTML=quizHist.length?quizHist.slice(0,12).map(h=>
+  `<div class="word"><div class="z">${h.w}</div><div style="flex:1"><span class="p">${h.p}</span> · ${h.v}
+   <small>${h.d} · quiz ${h.mode==="mean"?"nghĩa":"nghe"} · ${h.ok?'<span class="known-tag">✓ đúng</span>':"✗ sai"}</small></div>
+   <button class="spk" aria-label="Nghe ${h.w}" onclick="speak('${h.w}')">${SPK}</button></div>`).join("")
+  :`<p class="mut">Chưa có lịch sử quiz. Làm một lượt quiz là hiện ở đây.</p>`}
+function renderPersonal(){
+ renderWidget();renderPlan();renderSrs();renderNotebook();renderGrammar();renderProgress();renderDueBadge()}
+renderDueBadge();
+
+renderLevels();renderStats();renderNavBadge();renderDueBadge();
 {const lastT=store.get("tab","");if(TABS.some(t=>t[0]===lastT)&&lastT!=="levels")goTab(lastT)}
 </script></body></html>
