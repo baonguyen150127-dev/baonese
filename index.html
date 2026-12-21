@@ -1,132 +1,354 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baonese — Học tiếng Trung TOCFL chuẩn Đài Loan</title>
+<title>Baonese 寶尼斯 — Học tiếng Trung TOCFL chuẩn Đài Loan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1220;--card:#171e33;--card2:#1f2947;--ink:#eef2ff;--mut:#9fb0d8;--acc:#ffb347;--acc2:#4fd1c5;--bad:#ff7a7a;--ok:#7ee2a0;--line:#2b3760}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#0d1220,#121a30);color:var(--ink)}
-header{padding:22px 16px 10px;max-width:1000px;margin:auto}
-h1{margin:0;font-size:38px;letter-spacing:.5px}h1 span{color:var(--acc)}
-.sub{color:var(--mut);margin-top:4px}
-nav{display:flex;gap:8px;flex-wrap:wrap;max-width:1000px;margin:12px auto;padding:0 16px}
-nav button,.btn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:15px;cursor:pointer}
-nav button.on{background:var(--acc);color:#231600;border-color:var(--acc);font-weight:700}
-main{max-width:1000px;margin:auto;padding:6px 16px 60px}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
-.tile b{font-size:17px}.tile small{color:var(--mut);display:block;margin-top:4px;line-height:1.45}
-.bar{height:8px;background:#0a0f1e;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
-select,input[type=search]{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;width:100%}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
-.flash{perspective:900px;margin:14px 0}
-.face{min-height:250px;border-radius:20px;background:linear-gradient(145deg,#1d2a52,#141c36);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;cursor:pointer}
-.hanzi{font-size:64px;font-weight:800;line-height:1.15}
-.py{font-size:24px;color:var(--acc2);margin-top:6px}
-.vi{font-size:22px;margin-top:8px}.ex{color:var(--mut);font-size:19px;margin-top:12px;line-height:1.6}
-.big{font-size:17px;padding:13px}.ok{background:#17452c;border-color:#2c7a4b}.bad{background:#4d2026;border-color:#8a3a44}
-.word{border-bottom:1px solid var(--line);padding:11px 2px;display:flex;gap:12px;align-items:baseline}
-.word .z{font-size:26px;font-weight:700;min-width:110px}.word .p{color:var(--acc2)}.word small{color:var(--mut);display:block}
-.spk{background:none;border:0;font-size:20px;cursor:pointer}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:18px;cursor:pointer}
-.opt.right{background:#17452c}.opt.wrong{background:#4d2026}
-.chip{display:inline-block;background:#0a0f1e;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:4px;cursor:pointer;font-size:18px}
-.chip:hover{border-color:var(--acc)}
-.rad{text-align:center}.rad .z{font-size:42px;font-weight:800}
-footer{max-width:1000px;margin:auto;padding:0 16px 40px;color:var(--mut);font-size:13px;line-height:1.6}
-.mut{color:var(--mut)} .hidepy .py,.hidepy .p{display:none}
-@media(max-width:560px){.hanzi{font-size:52px}h1{font-size:32px}.word .z{min-width:86px}}
+:root{
+ --night:#160d0a;--night2:#221109;--lacquer:#a31621;--lacquer2:#c1272d;--gold:#d4af37;--gold2:#f0d27a;
+ --jade:#2a9d8f;--jade2:#57c7b4;--paper:#f7ecd4;--paper2:#efe0c0;--ink:#2b1a10;--cream:#fbf3df;
+ --mut:#c9a98a;--line:rgba(212,175,55,.35);--card:rgba(247,236,212,.055);--bad:#ff8a7a;--ok:#8fe3ae;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--cream);overflow-x:hidden;
+ background:
+  radial-gradient(700px 380px at 12% -60px,rgba(193,39,45,.42),transparent 65%),
+  radial-gradient(760px 420px at 88% -80px,rgba(212,175,55,.26),transparent 65%),
+  radial-gradient(900px 600px at 50% 115%,rgba(42,157,143,.16),transparent 65%),
+  linear-gradient(180deg,#1d0f08,#160d0a 340px,#120b08)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;z-index:0;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='90' viewBox='0 0 180 90'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='2'%3E%3Cpath d='M10 62a16 16 0 1 1 16-16 12 12 0 1 0 12 12h34'/%3E%3Cpath d='M96 30a14 14 0 1 1 14-14 10 10 0 1 0 10 10h30'/%3E%3C/g%3E%3C/svg%3E")}
+header,nav,main,footer{position:relative;z-index:1}
+.zh{font-family:"Noto Serif TC",serif}
+/* ---------- HERO ---------- */
+header{max-width:1060px;margin:auto;padding:34px 18px 8px}
+.hero{position:relative;border:1px solid var(--line);border-radius:26px;overflow:hidden;
+ background:linear-gradient(150deg,rgba(163,22,33,.55),rgba(34,17,9,.92) 46%,rgba(20,32,28,.94));
+ box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 6px rgba(212,175,55,.07);padding:34px 30px 92px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:86px;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L150 55 L300 95 L470 25 L640 90 L820 35 L980 85 L1200 45 L1200 120 Z' fill='%23120b08' opacity='.85'/%3E%3Cpath d='M0 120 L220 80 L430 110 L650 60 L880 105 L1200 75 L1200 120 Z' fill='%230d0806'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.lanterns{position:absolute;top:0;right:22px;display:flex;gap:26px;pointer-events:none}
+.lantern{width:44px;text-align:center;animation:sway 5s ease-in-out infinite;transform-origin:top center}
+.lantern:nth-child(2){animation-delay:-1.6s}.lantern:nth-child(3){animation-delay:-3.1s}
+.lantern i{display:block;width:2px;height:34px;background:var(--gold);margin:auto}
+.lantern b{display:flex;align-items:center;justify-content:center;width:44px;height:52px;border-radius:50%/46%;
+ background:radial-gradient(circle at 50% 42%,#ffd98a,#e2483d 58%,#a31621);color:#fff3d6;
+ font-family:"Noto Serif TC",serif;font-size:20px;box-shadow:0 0 34px rgba(255,150,60,.75),inset 0 0 0 2px rgba(212,175,55,.65)}
+.lantern u{display:block;width:3px;height:22px;background:var(--gold2);margin:2px auto 0;border-radius:2px}
+@keyframes sway{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
+.kicker{letter-spacing:.32em;font-size:12px;font-weight:700;color:var(--gold2);text-transform:uppercase}
+h1{margin:8px 0 2px;font-size:clamp(44px,9vw,76px);line-height:1.02;font-weight:800;letter-spacing:.01em}
+h1 .gold{background:linear-gradient(92deg,var(--gold2),var(--gold) 55%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-zh{font-family:"Noto Serif TC",serif;font-size:clamp(30px,6vw,46px);font-weight:900;color:var(--cream);letter-spacing:.28em}
+.hero-zh small{font-size:15px;letter-spacing:.5em;color:var(--mut);vertical-align:middle}
+.slogan{max-width:620px;color:#efdcba;font-size:17px;line-height:1.65;margin:14px 0 20px}
+.hero-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cta{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:17px;color:#3a1602;
+ background:linear-gradient(92deg,var(--gold2),var(--gold));padding:15px 26px;border-radius:999px;
+ box-shadow:0 10px 26px rgba(212,175,55,.35);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:10px;
+ background:linear-gradient(145deg,var(--lacquer2),#7d0f18);color:#ffe9d2;font-family:"Noto Serif TC",serif;
+ font-weight:900;font-size:19px;line-height:1.15;text-align:center;transform:rotate(-4deg);
+ box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,233,210,.5)}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stat{background:rgba(18,11,8,.55);border:1px solid var(--line);border-radius:16px;padding:12px 16px;min-width:128px}
+.stat b{display:block;font-size:24px;color:var(--gold2)}
+.stat span{font-size:12.5px;color:var(--mut);letter-spacing:.04em}
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(22,13,10,.82);
+ border-bottom:1px solid var(--line);margin-top:18px}
+.nav-in{max-width:1060px;margin:auto;padding:10px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:rgba(247,236,212,.06);
+ color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:15px;
+ font-family:inherit;font-weight:600;cursor:pointer;transition:.15s}
+nav button .nz{font-family:"Noto Serif TC",serif;color:var(--gold2);font-size:16px}
+nav button:hover{border-color:var(--gold)}
+nav button.on{background:linear-gradient(92deg,var(--lacquer2),var(--lacquer));border-color:var(--gold);color:#fff3d6;box-shadow:0 6px 18px rgba(163,22,33,.45)}
+nav button.on .nz{color:var(--gold2)}
+/* ---------- LAYOUT ---------- */
+main{max-width:1060px;margin:auto;padding:10px 18px 70px}
+section{display:none}
+section.on{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{display:flex;align-items:center;gap:12px;font-size:clamp(24px,5vw,32px);margin:26px 0 6px}
+h2 .seal{width:44px;height:44px;font-size:20px;border-radius:8px}
+h2 small{font-size:14px;color:var(--mut);font-weight:600;letter-spacing:.06em}
+.lead{color:#e6d3ae;line-height:1.65;max-width:760px}
+.card{position:relative;background:linear-gradient(160deg,rgba(247,236,212,.085),rgba(247,236,212,.035));
+ border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;
+ box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,175,55,.18);border-radius:15px;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px;margin:16px 0}
+/* level tiles: lantern steps */
+.tile{position:relative;overflow:hidden;border-radius:20px;padding:20px 18px 16px;cursor:default;
+ background:linear-gradient(165deg,rgba(247,236,212,.1),rgba(18,11,8,.55));border:1px solid var(--line);
+ box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tile .badge{position:absolute;top:-14px;right:14px;width:52px;height:62px;border-radius:50%/46%;
+ display:flex;align-items:center;justify-content:center;font-family:"Noto Serif TC",serif;font-weight:900;
+ font-size:24px;color:#fff3d6;box-shadow:0 0 26px rgba(255,150,60,.45),inset 0 0 0 2px rgba(255,233,210,.45)}
+.tile b{font-size:18px;display:block;max-width:72%}
+.tile small{color:var(--mut);display:block;margin-top:5px;line-height:1.55;font-size:13.5px}
+.tile .goal{color:var(--gold2);font-weight:700}
+.bar{height:9px;background:rgba(0,0,0,.5);border:1px solid rgba(212,175,55,.25);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--jade),var(--gold));border-radius:99px;transition:width .5s}
+/* lesson tiles: bamboo slips */
+.lesson-tile{cursor:pointer;text-align:left;font-family:inherit;color:var(--cream)}
+.lesson-tile .no{font-family:"Noto Serif TC",serif;color:var(--gold2);font-size:15px;letter-spacing:.2em}
+.lesson-tile b{max-width:100%;font-size:19px;margin-top:4px}
+.lesson-tile .cnt{color:var(--jade2);font-weight:700}
+/* controls */
+select,input[type=search]{background:#241209;color:var(--cream);border:1px solid var(--line);
+ border-radius:14px;padding:13px 14px;font-size:16px;width:100%;font-family:inherit}
+select:focus,input[type=search]:focus{outline:2px solid var(--gold);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.row>*{flex:1}
+.btn{background:rgba(247,236,212,.07);color:var(--cream);border:1px solid var(--line);border-radius:999px;
+ padding:11px 18px;font-size:15.5px;font-family:inherit;font-weight:700;cursor:pointer;transition:.15s;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn svg{width:19px;height:19px;flex:0 0 auto}
+.btn.gold{background:linear-gradient(92deg,var(--gold2),var(--gold));color:#3a1602;border-color:transparent}
+.btn.red{background:linear-gradient(92deg,var(--lacquer2),var(--lacquer));color:#fff3d6}
+.big{font-size:17px;padding:15px}
+.ok{background:linear-gradient(92deg,#1e6b4a,#14532d)!important;border-color:#2f9e6e!important;color:#eafff1}
+.bad{background:linear-gradient(92deg,#7d1f26,#571218)!important;border-color:#b23a44!important;color:#ffe9e4}
+.switch{display:inline-flex;gap:9px;align-items:center;cursor:pointer;font-weight:600}
+.switch input{width:20px;height:20px;accent-color:var(--lacquer2)}
+/* flashcard: scroll */
+.flash{perspective:1200px;margin:18px 0}
+.flash-inner{position:relative;min-height:330px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+.flash-inner.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;cursor:pointer;
+ color:var(--ink);background:
+  radial-gradient(420px 200px at 50% 0%,rgba(212,175,55,.35),transparent 70%),
+  linear-gradient(165deg,var(--paper),var(--paper2));
+ border:2px solid var(--gold);box-shadow:0 22px 48px rgba(0,0,0,.5),inset 0 0 0 7px rgba(163,22,33,.08)}
+.face::before,.face::after{content:"";position:absolute;top:0;bottom:0;width:14px;
+ background:repeating-linear-gradient(180deg,#8a5a2b 0 26px,#6f451d 26px 52px)}
+.face::before{left:0;border-radius:24px 0 0 24px}
+.face::after{right:0;border-radius:0 24px 24px 0}
+.face.back{transform:rotateY(180deg)}
+.face .corner{position:absolute;top:16px;right:26px}
+.hanzi{font-family:"Noto Serif TC",serif;font-size:clamp(58px,13vw,92px);font-weight:900;line-height:1.15;color:#38190c}
+.py{font-size:clamp(21px,5vw,28px);color:var(--lacquer);font-weight:700;margin-top:8px;letter-spacing:.03em}
+.vi{font-size:clamp(21px,5vw,27px);font-weight:800;margin-top:10px;color:#233d33}
+.ex{color:#6b4a2a;font-size:19px;margin-top:14px;line-height:1.65;font-family:"Noto Serif TC",serif}
+.hint{color:#8a6a45;margin-top:16px;font-size:14.5px}
+.flash-meta{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14.5px;flex-wrap:wrap}
+/* word rows */
+.word{display:flex;gap:14px;align-items:center;border:1px solid rgba(212,175,55,.22);border-radius:16px;
+ padding:13px 16px;margin:10px 0;background:linear-gradient(160deg,rgba(247,236,212,.075),rgba(247,236,212,.03))}
+.word .z{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;min-width:118px;color:var(--cream)}
+.word .p{color:var(--gold2);font-weight:700}
+.word small{color:var(--mut);display:block;margin-top:3px;line-height:1.5}
+.word .known-tag{color:var(--ok);font-weight:700}
+.spk{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);cursor:pointer;
+ background:radial-gradient(circle at 50% 40%,rgba(212,175,55,.35),rgba(163,22,33,.35));color:var(--gold2);
+ display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+.spk:hover{transform:scale(1.08);border-color:var(--gold)}
+.spk svg{width:21px;height:21px}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;margin:10px 0;background:rgba(247,236,212,.06);color:var(--cream);
+ border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:18px;font-family:inherit;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--gold);transform:translateX(3px)}
+.opt.right{background:linear-gradient(92deg,#1e6b4a,#14532d);border-color:#2f9e6e}
+.opt.wrong{background:linear-gradient(92deg,#7d1f26,#571218);border-color:#b23a44}
+.quiz-hanzi{font-family:"Noto Serif TC",serif;font-size:64px;font-weight:900;text-align:center;color:var(--gold2)}
+/* chips & radicals */
+.chip{display:inline-block;background:rgba(247,236,212,.06);border:1px solid var(--line);border-radius:12px;
+ padding:10px 14px;margin:4px;cursor:pointer;font-size:18px;transition:.15s}
+.chip:hover{border-color:var(--gold);background:rgba(212,175,55,.14);transform:translateY(-1px)}
+.rad{text-align:center;padding-top:24px}
+.rad .z{font-family:"Noto Serif TC",serif;font-size:54px;font-weight:900;color:var(--gold2);line-height:1.1}
+.rad .py{font-size:17px;color:var(--jade2);margin-top:2px}
+.rad .form{color:var(--mut);font-size:13px}
+.rad .spk{margin-top:10px}
+/* shadowing */
+.shadow-z{font-family:"Noto Serif TC",serif;font-size:clamp(24px,5.5vw,32px);font-weight:700;line-height:1.5}
+.shadow-p{color:var(--gold2);font-size:17px;margin-top:6px}
+.mut{color:var(--mut);line-height:1.65}
+.hidepy .py,.hidepy .p,.hidepy .shadow-p{display:none}
+footer{max-width:1060px;margin:auto;padding:0 18px 46px;color:var(--mut);font-size:13.5px;line-height:1.7}
+footer .seal{width:40px;height:40px;font-size:15px;vertical-align:middle;margin-right:10px}
+@media(max-width:600px){
+ .hero{padding:26px 20px 88px}.lanterns{right:10px;gap:14px}.lantern{width:34px}.lantern b{width:34px;height:42px;font-size:16px}
+ .word .z{min-width:88px;font-size:25px}.grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+ .stat{min-width:104px;flex:1}.flash-inner{min-height:300px}
+}
 </style></head><body>
-<header><h1>Bao<span>nese</span></h1>
-<div class="sub">Học tiếng Trung TOCFL chuẩn Đài Loan · chữ phồn thể · pinyin dấu thanh · nghe &amp; nói mỗi ngày</div>
-<div class="sub" id="stats"></div></header>
-<nav id="nav"></nav>
+<header>
+ <div class="hero">
+  <div class="lanterns" aria-hidden="true">
+   <div class="lantern"><i></i><b>學</b><u></u></div>
+   <div class="lantern"><i></i><b>臺</b><u></u></div>
+   <div class="lantern"><i></i><b>灣</b><u></u></div>
+  </div>
+  <div class="kicker">TOCFL · Taiwan Mandarin · 繁體字</div>
+  <h1>Bao<span class="gold">nese</span></h1>
+  <div class="hero-zh">寶尼斯 <small>學中文 · 去台灣</small></div>
+  <p class="slogan">Học tiếng Trung chuẩn Đài Loan cho hành trình đi Đài: chữ phồn thể, pinyin dấu thanh, nghe và nói mỗi ngày, leo từng cấp từ Novice tới Band C.</p>
+  <div class="hero-row">
+   <button class="cta" id="continueBtn">學 Học tiếp bài đang dở</button>
+   <span class="seal" aria-hidden="true">寶<br>印</span>
+  </div>
+  <div class="hero-stats" id="heroStats"></div>
+ </div>
+</header>
+<nav><div class="nav-in" id="nav"></div></nav>
 <main>
-<section id="tab-levels"><h2>Lộ trình theo cấp bậc</h2><div class="grid" id="levels"></div>
-<div class="card"><b>Cách học cho Blaz</b><p class="mut">Mỗi ngày 1 bài nhỏ: học từ mới bằng flashcard, nghe và đọc to theo, làm quiz, rồi ôn lại hộp từ sai. Pinyin luôn đi kèm chữ phồn thể, tắt được khi muốn tự đọc.</p>
-<label><input type="checkbox" id="togglePy" checked> Hiện pinyin</label></div></section>
+<section id="tab-levels">
+ <h2><span class="seal">級</span>Lộ trình theo cấp bậc <small>NOVICE → BAND C</small></h2>
+ <p class="lead">Leo từng bậc như lên núi: mỗi cấp một đèn lồng, thuộc hết từ của cấp là đèn sáng. Mục tiêu đầu tiên của Blaz là Band A Level 1 rồi Level 2.</p>
+ <div class="grid" id="levels"></div>
+ <div class="card"><b>燈 Cách học cho Blaz</b>
+ <p class="mut">Mỗi ngày một bài nhỏ: học từ mới bằng flashcard, nghe và đọc to theo, làm quiz, rồi ôn lại hộp từ sai. Pinyin luôn đi kèm chữ phồn thể, tắt được khi muốn tự đọc.</p>
+ <label class="switch"><input type="checkbox" id="togglePy" checked> Hiện pinyin</label></div>
+</section>
 
-<section id="tab-lessons"><h2>Bài học Band A</h2>
-<div class="row"><select id="lessonSel"></select></div><div id="lessonWords"></div></section>
+<section id="tab-lessons">
+ <h2><span class="seal">課</span>Bài học Band A <small>14 BÀI · 252 TỪ</small></h2>
+ <p class="lead">Mỗi bài là một thẻ tre: bấm vào bài để mở danh sách từ, nghe từng từ và đọc to theo.</p>
+ <div class="grid" id="lessonGrid"></div>
+ <div class="row"><select id="lessonSel"></select></div>
+ <div id="lessonWords"></div>
+</section>
 
-<section id="tab-flash"><h2>Flashcard</h2>
-<div class="row"><select id="flashSel"></select><button class="btn" id="shuffleBtn">🔀 Xáo thẻ</button></div>
-<div class="flash"><div class="face" id="face"></div></div>
-<div class="row"><button class="btn big bad" id="unknownBtn">✗ Chưa thuộc</button>
-<button class="btn big" id="listenBtn">🔊 Nghe</button>
-<button class="btn big ok" id="knownBtn">✓ Thuộc rồi</button></div>
-<p class="mut" id="flashInfo"></p></section>
+<section id="tab-flash">
+ <h2><span class="seal">卡</span>Flashcard <small>LẬT THẺ · NGHE · NHỚ</small></h2>
+ <div class="row"><select id="flashSel"></select>
+ <button class="btn" id="shuffleBtn"></button></div>
+ <div class="flash"><div class="flash-inner" id="flashInner">
+  <div class="face front" id="faceFront"></div>
+  <div class="face back" id="faceBack"></div>
+ </div></div>
+ <div class="flash-meta"><span id="flashInfo"></span><span id="stats"></span></div>
+ <div class="row">
+  <button class="btn big bad" id="unknownBtn">✗ Chưa thuộc</button>
+  <button class="btn big gold" id="listenBtn"></button>
+  <button class="btn big ok" id="knownBtn">✓ Thuộc rồi</button>
+ </div>
+</section>
 
-<section id="tab-quiz"><h2>Quiz</h2>
-<div class="row"><button class="btn" id="quizMean">Quiz nghĩa</button><button class="btn" id="quizListen">Quiz nghe</button></div>
-<div class="card" id="quizBox"><p class="mut">Chọn loại quiz để bắt đầu. Sai câu nào, từ đó tự vào hộp ôn lại.</p></div></section>
+<section id="tab-quiz">
+ <h2><span class="seal">試</span>Quiz <small>NGHĨA · NGHE</small></h2>
+ <p class="lead">Kiểu câu hỏi gần với đề TOCFL: nhìn chữ đoán nghĩa, nghe chọn chữ. Sai câu nào, từ đó tự vào hộp ôn lại.</p>
+ <div class="row"><button class="btn red big" id="quizMean">Quiz nghĩa</button>
+ <button class="btn gold big" id="quizListen">Quiz nghe</button></div>
+ <div class="card" id="quizBox"><p class="mut">Chọn loại quiz để bắt đầu. Sai câu nào, từ đó tự vào hộp ôn lại.</p></div>
+</section>
 
-<section id="tab-review"><h2>Ôn ngắt quãng</h2><div class="card" id="reviewBox"></div></section>
+<section id="tab-review">
+ <h2><span class="seal">溫</span>Ôn ngắt quãng <small>HỘP TỪ SAI</small></h2>
+ <p class="lead">Từ chưa thuộc tụ về đây. Ôn lại bằng flashcard hộp ôn lại hoặc quiz, thuộc rồi sẽ tự rời hộp.</p>
+ <div class="card" id="reviewBox"></div>
+</section>
 
-<section id="tab-dict"><h2>Từ điển Baonese</h2>
-<input type="search" id="dictQ" placeholder="Tìm chữ phồn thể, pinyin hoặc nghĩa tiếng Việt…">
-<div id="dictOut"></div></section>
+<section id="tab-dict">
+ <h2><span class="seal">典</span>Từ điển Baonese <small>252 TỪ</small></h2>
+ <input type="search" id="dictQ" placeholder="Tìm chữ phồn thể, pinyin hoặc nghĩa tiếng Việt…">
+ <div id="dictOut"></div>
+</section>
 
-<section id="tab-pinyin"><h2>Bảng pinyin</h2>
-<div class="card"><b>5 thanh điệu</b><div id="tones"></div>
-<p class="mut">mā má mǎ mà ma — thanh 1 cao đều, thanh 2 lên, thanh 3 xuống rồi lên, thanh 4 xuống mạnh, thanh nhẹ đọc nhẹ.</p></div>
-<div class="card"><b>Thanh mẫu (phụ âm đầu)</b><div id="initials"></div></div>
-<div class="card"><b>Vận mẫu (phần vần)</b><div id="finals"></div></div></section>
+<section id="tab-pinyin">
+ <h2><span class="seal">音</span>Bảng pinyin <small>BẤM ĐỂ NGHE</small></h2>
+ <div class="card"><b>五聲 · 5 thanh điệu</b><div id="tones" style="margin-top:10px"></div>
+ <p class="mut">mā má mǎ mà ma — thanh 1 cao đều, thanh 2 lên, thanh 3 xuống rồi lên, thanh 4 xuống mạnh, thanh nhẹ đọc nhẹ.</p></div>
+ <div class="card"><b>聲母 · Thanh mẫu (phụ âm đầu)</b><div id="initials" style="margin-top:10px"></div></div>
+ <div class="card"><b>韻母 · Vận mẫu (phần vần)</b><div id="finals" style="margin-top:10px"></div></div>
+</section>
 
-<section id="tab-radicals"><h2>Bộ thủ cơ bản</h2>
-<p class="mut">Nhận mặt bộ thủ giúp đoán nghĩa và nhớ chữ phồn thể nhanh hơn. Bấm 🔊 để nghe tên bộ.</p>
-<div class="grid" id="radGrid"></div></section>
+<section id="tab-radicals">
+ <h2><span class="seal">部</span>Bộ thủ cơ bản <small>54 BỘ</small></h2>
+ <p class="lead">Nhận mặt bộ thủ giúp đoán nghĩa và nhớ chữ phồn thể nhanh hơn. Bấm nút loa để nghe tên bộ.</p>
+ <div class="grid" id="radGrid"></div>
+</section>
 
-<section id="tab-shadow"><h2>Shadowing</h2>
-<p class="mut">Nghe câu mẫu, đọc to theo ngay sau đó, lặp lại 3 lần. Đây là phần luyện phản xạ nghe-nói.</p>
-<div id="shadowOut"></div></section>
+<section id="tab-shadow">
+ <h2><span class="seal">影</span>Shadowing <small>NGHE · ĐỌC THEO</small></h2>
+ <p class="lead">Nghe câu mẫu, đọc to theo ngay sau đó, lặp lại 3 lần. Đây là phần luyện phản xạ nghe-nói cho ngày sang Đài.</p>
+ <div id="shadowOut"></div>
+</section>
 </main>
-<footer>Baonese — web học cá nhân của Blaz. Dữ liệu từ vựng, ví dụ và bài tập do Baonese tự soạn cho mục tiêu TOCFL; cấu trúc cấp bậc/bài học tham khảo mô hình học TOCFL phổ biến (như nhaitocfl.com), không sao chép nội dung của trang đó. Tiến độ lưu trên trình duyệt này.</footer>
+<footer><span class="seal">寶印</span>Baonese — web học cá nhân của Blaz. Dữ liệu từ vựng, ví dụ và bài tập do Baonese tự soạn cho mục tiêu TOCFL; cấu trúc cấp bậc/bài học tham khảo mô hình học TOCFL phổ biến (như nhaitocfl.com), không sao chép nội dung của trang đó. Tiến độ lưu trên trình duyệt này.</footer>
 <script>
 const DATA={"words": [{"w": "你好", "p": "nǐhǎo", "v": "xin chào", "e": "你好，我是阿寶。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "您好", "p": "nínhǎo", "v": "chào ngài/bạn (lịch sự)", "e": "老師，您好。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "早安", "p": "zǎo'ān", "v": "chào buổi sáng", "e": "早安，今天天氣很好。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "晚安", "p": "wǎn'ān", "v": "chúc ngủ ngon", "e": "晚安，明天見。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "謝謝", "p": "xièxie", "v": "cảm ơn", "e": "謝謝你的幫忙。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "不客氣", "p": "búkèqì", "v": "không có gì", "e": "不客氣，這是我應該做的。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "對不起", "p": "duìbùqǐ", "v": "xin lỗi", "e": "對不起，我來晚了。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "沒關係", "p": "méiguānxi", "v": "không sao", "e": "沒關係，我不介意。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "再見", "p": "zàijiàn", "v": "tạm biệt", "e": "再見，明天見。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "請", "p": "qǐng", "v": "mời, xin", "e": "請坐，請喝茶。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "歡迎", "p": "huānyíng", "v": "chào mừng", "e": "歡迎來到台灣。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "名字", "p": "míngzi", "v": "tên", "e": "你叫什麼名字？", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "什麼", "p": "shénme", "v": "cái gì", "e": "這是什麼？", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "哪裡", "p": "nǎlǐ", "v": "ở đâu", "e": "洗手間在哪裡？", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "嗎", "p": "ma", "v": "trợ từ hỏi có/không", "e": "你好嗎？", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "呢", "p": "ne", "v": "còn... thì sao", "e": "我很好，你呢？", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "也", "p": "yě", "v": "cũng", "e": "我也想去。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "很", "p": "hěn", "v": "rất", "e": "我很高興。", "lesson": "Bài 1 · Chào hỏi", "level": "A1"}, {"w": "一", "p": "yī", "v": "một", "e": "我有一個哥哥。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "二", "p": "èr", "v": "hai", "e": "他有二本書。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "三", "p": "sān", "v": "ba", "e": "三個人一起吃飯。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "四", "p": "sì", "v": "bốn", "e": "現在四點。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "五", "p": "wǔ", "v": "năm", "e": "五分鐘就好。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "六", "p": "liù", "v": "sáu", "e": "六月很熱。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "七", "p": "qī", "v": "bảy", "e": "一個星期有七天。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "八", "p": "bā", "v": "tám", "e": "八點上課。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "九", "p": "jiǔ", "v": "chín", "e": "九樓到了。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "十", "p": "shí", "v": "mười", "e": "十塊錢。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "百", "p": "bǎi", "v": "trăm", "e": "一百塊。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "千", "p": "qiān", "v": "nghìn", "e": "一千個人。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "個", "p": "ge", "v": "lượng từ chung", "e": "一個蘋果。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "本", "p": "běn", "v": "lượng từ sách", "e": "這本書很好看。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "杯", "p": "bēi", "v": "ly, cốc", "e": "一杯咖啡。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "多少", "p": "duōshǎo", "v": "bao nhiêu", "e": "多少錢？", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "幾", "p": "jǐ", "v": "mấy, vài", "e": "幾點了？", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "第", "p": "dì", "v": "thứ (số thứ tự)", "e": "第一課。", "lesson": "Bài 2 · Số đếm & lượng từ", "level": "A1"}, {"w": "我", "p": "wǒ", "v": "tôi", "e": "我是學生。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "你", "p": "nǐ", "v": "bạn", "e": "你是哪裡人？", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "他", "p": "tā", "v": "anh ấy", "e": "他是老師。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "她", "p": "tā", "v": "cô ấy", "e": "她很漂亮。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "我們", "p": "wǒmen", "v": "chúng tôi", "e": "我們一起去。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "爸爸", "p": "bàba", "v": "bố", "e": "爸爸在工作。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "媽媽", "p": "māma", "v": "mẹ", "e": "媽媽做飯很好吃。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "哥哥", "p": "gēge", "v": "anh trai", "e": "哥哥比我高。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "姊姊", "p": "jiějie", "v": "chị gái", "e": "姊姊在台北讀書。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "弟弟", "p": "dìdi", "v": "em trai", "e": "弟弟喜歡打球。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "妹妹", "p": "mèimei", "v": "em gái", "e": "妹妹很可愛。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "朋友", "p": "péngyǒu", "v": "bạn bè", "e": "他是我的朋友。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "老師", "p": "lǎoshī", "v": "giáo viên", "e": "老師說得很清楚。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "學生", "p": "xuéshēng", "v": "học sinh", "e": "我是大學生。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "先生", "p": "xiānshēng", "v": "ông, ngài", "e": "陳先生，您好。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "小姐", "p": "xiǎojiě", "v": "cô", "e": "王小姐來了。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "家", "p": "jiā", "v": "nhà, gia đình", "e": "我家在台南。", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "人", "p": "rén", "v": "người", "e": "那個人是誰？", "lesson": "Bài 3 · Gia đình & người", "level": "A1"}, {"w": "吃", "p": "chī", "v": "ăn", "e": "我想吃飯。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "喝", "p": "hē", "v": "uống", "e": "喝水對身體好。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "飯", "p": "fàn", "v": "cơm, bữa ăn", "e": "晚飯好了。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "水", "p": "shuǐ", "v": "nước", "e": "請給我一杯水。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "茶", "p": "chá", "v": "trà", "e": "台灣茶很有名。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "咖啡", "p": "kāfēi", "v": "cà phê", "e": "我喜歡喝咖啡。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "牛奶", "p": "niúnǎi", "v": "sữa", "e": "早餐喝牛奶。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "麵", "p": "miàn", "v": "mì", "e": "牛肉麵很好吃。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "麵包", "p": "miànbāo", "v": "bánh mì", "e": "麵包很香。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "水果", "p": "shuǐguǒ", "v": "trái cây", "e": "多吃水果。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "蘋果", "p": "píngguǒ", "v": "táo", "e": "蘋果很甜。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "香蕉", "p": "xiāngjiāo", "v": "chuối", "e": "香蕉一斤多少錢？", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "好吃", "p": "hǎochī", "v": "ngon", "e": "這個很好吃。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "餓", "p": "è", "v": "đói", "e": "我餓了。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "渴", "p": "kě", "v": "khát", "e": "我很渴。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "餐廳", "p": "cāntīng", "v": "nhà hàng", "e": "這家餐廳不錯。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "菜單", "p": "càidān", "v": "thực đơn", "e": "請給我菜單。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "買單", "p": "mǎidān", "v": "tính tiền", "e": "服務生，買單。", "lesson": "Bài 4 · Ăn uống", "level": "A1"}, {"w": "今天", "p": "jīntiān", "v": "hôm nay", "e": "今天星期一。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "明天", "p": "míngtiān", "v": "ngày mai", "e": "明天見。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "昨天", "p": "zuótiān", "v": "hôm qua", "e": "昨天我去台北。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "現在", "p": "xiànzài", "v": "bây giờ", "e": "現在幾點？", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "早上", "p": "zǎoshang", "v": "buổi sáng", "e": "早上七點起床。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "中午", "p": "zhōngwǔ", "v": "buổi trưa", "e": "中午一起吃飯。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "下午", "p": "xiàwǔ", "v": "buổi chiều", "e": "下午有課。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "晚上", "p": "wǎnshang", "v": "buổi tối", "e": "晚上我讀書。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "點", "p": "diǎn", "v": "giờ", "e": "八點上課。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "分", "p": "fēn", "v": "phút", "e": "等我五分鐘。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "小時", "p": "xiǎoshí", "v": "tiếng đồng hồ", "e": "兩個小時。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "星期", "p": "xīngqí", "v": "tuần, thứ", "e": "星期五放假。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "月", "p": "yuè", "v": "tháng", "e": "這個月很忙。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "年", "p": "nián", "v": "năm", "e": "明年我去台灣。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "生日", "p": "shēngrì", "v": "sinh nhật", "e": "生日快樂。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "時候", "p": "shíhou", "v": "lúc, khi", "e": "什麼時候去？", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "早", "p": "zǎo", "v": "sớm", "e": "你來得很早。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "晚", "p": "wǎn", "v": "muộn, tối", "e": "太晚了。", "lesson": "Bài 5 · Thời gian", "level": "A1"}, {"w": "去", "p": "qù", "v": "đi", "e": "我去學校。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "來", "p": "lái", "v": "đến", "e": "他來我家。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "回", "p": "huí", "v": "về, trở lại", "e": "我回家了。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "車", "p": "chē", "v": "xe", "e": "這是我的車。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "公車", "p": "gōngchē", "v": "xe buýt", "e": "坐公車去。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "捷運", "p": "jiéyùn", "v": "tàu điện ngầm (Đài Loan)", "e": "捷運很快。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "火車", "p": "huǒchē", "v": "tàu hỏa", "e": "火車站很近。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "飛機", "p": "fēijī", "v": "máy bay", "e": "坐飛機去台灣。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "機場", "p": "jīchǎng", "v": "sân bay", "e": "機場很大。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "站", "p": "zhàn", "v": "trạm, ga", "e": "下一站下車。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "路", "p": "lù", "v": "đường", "e": "這條路很長。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "左", "p": "zuǒ", "v": "trái", "e": "往左轉。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "右", "p": "yòu", "v": "phải", "e": "在右邊。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "前", "p": "qián", "v": "trước", "e": "前面有便利商店。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "後", "p": "hòu", "v": "sau", "e": "後面是公園。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "遠", "p": "yuǎn", "v": "xa", "e": "學校很遠。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "近", "p": "jìn", "v": "gần", "e": "我家很近。", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "怎麼", "p": "zěnme", "v": "thế nào, làm sao", "e": "怎麼去機場？", "lesson": "Bài 6 · Đi lại", "level": "A1"}, {"w": "買", "p": "mǎi", "v": "mua", "e": "我想買衣服。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "賣", "p": "mài", "v": "bán", "e": "這裡賣水果。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "錢", "p": "qián", "v": "tiền", "e": "我沒有錢。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "塊", "p": "kuài", "v": "đồng (tiền Đài)", "e": "五十塊。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "貴", "p": "guì", "v": "đắt", "e": "太貴了。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "便宜", "p": "piányí", "v": "rẻ", "e": "這個很便宜。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "商店", "p": "shāngdiàn", "v": "cửa hàng", "e": "商店開門了。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "便利商店", "p": "biànlì shāngdiàn", "v": "cửa hàng tiện lợi", "e": "台灣便利商店很多。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "衣服", "p": "yīfú", "v": "quần áo", "e": "衣服很漂亮。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "鞋子", "p": "xiézi", "v": "giày", "e": "鞋子太小。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "大", "p": "dà", "v": "lớn, to", "e": "太大了。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "小", "p": "xiǎo", "v": "nhỏ", "e": "小一點。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "要", "p": "yào", "v": "muốn, cần", "e": "我要這個。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "想", "p": "xiǎng", "v": "muốn, nghĩ", "e": "我想喝茶。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "可以", "p": "kěyǐ", "v": "có thể, được", "e": "可以刷卡嗎？", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "刷卡", "p": "shuākǎ", "v": "quẹt thẻ", "e": "可以刷卡。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "現金", "p": "xiànjīn", "v": "tiền mặt", "e": "我付現金。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "發票", "p": "fāpiào", "v": "hóa đơn", "e": "請給我發票。", "lesson": "Bài 7 · Mua sắm", "level": "A1"}, {"w": "學校", "p": "xuéxiào", "v": "trường học", "e": "學校很大。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "大學", "p": "dàxué", "v": "đại học", "e": "我在大學讀書。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "中文", "p": "Zhōngwén", "v": "tiếng Trung", "e": "我學中文。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "英文", "p": "Yīngwén", "v": "tiếng Anh", "e": "英文不難。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "課", "p": "kè", "v": "bài học, tiết học", "e": "今天有三堂課。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "書", "p": "shū", "v": "sách", "e": "這本書是我的。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "寫", "p": "xiě", "v": "viết", "e": "寫中文很難。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "讀", "p": "dú", "v": "đọc", "e": "讀課文。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "聽", "p": "tīng", "v": "nghe", "e": "聽老師說。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "說", "p": "shuō", "v": "nói", "e": "說中文。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "學", "p": "xué", "v": "học", "e": "學語言要多練習。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "考試", "p": "kǎoshì", "v": "kỳ thi", "e": "明天考試。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "問題", "p": "wèntí", "v": "câu hỏi, vấn đề", "e": "我有問題。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "懂", "p": "dǒng", "v": "hiểu", "e": "我不懂。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "知道", "p": "zhīdào", "v": "biết", "e": "我知道了。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "筆", "p": "bǐ", "v": "bút", "e": "借我一支筆。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "電腦", "p": "diànnǎo", "v": "máy tính", "e": "電腦壞了。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "手機", "p": "shǒujī", "v": "điện thoại", "e": "手機沒電了。", "lesson": "Bài 8 · Trường học", "level": "A1"}, {"w": "天氣", "p": "tiānqì", "v": "thời tiết", "e": "今天天氣很好。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "熱", "p": "rè", "v": "nóng", "e": "夏天很熱。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "冷", "p": "lěng", "v": "lạnh", "e": "冬天很冷。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "雨", "p": "yǔ", "v": "mưa", "e": "下雨了。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "太陽", "p": "tàiyáng", "v": "mặt trời", "e": "太陽很大。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "風", "p": "fēng", "v": "gió", "e": "風很大。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "身體", "p": "shēntǐ", "v": "cơ thể, sức khỏe", "e": "身體健康最重要。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "累", "p": "lèi", "v": "mệt", "e": "我很累。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "病", "p": "bìng", "v": "bệnh, ốm", "e": "他生病了。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "醫生", "p": "yīshēng", "v": "bác sĩ", "e": "去看醫生。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "醫院", "p": "yīyuàn", "v": "bệnh viện", "e": "醫院在前面。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "藥", "p": "yào", "v": "thuốc", "e": "吃藥了嗎？", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "痛", "p": "tòng", "v": "đau", "e": "頭很痛。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "休息", "p": "xiūxí", "v": "nghỉ ngơi", "e": "休息一下。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "睡覺", "p": "shuìjiào", "v": "ngủ", "e": "早點睡覺。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "起床", "p": "qǐchuáng", "v": "thức dậy", "e": "六點起床。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "運動", "p": "yùndòng", "v": "thể thao, vận động", "e": "我喜歡運動。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "快樂", "p": "kuàilè", "v": "vui vẻ", "e": "我很快樂。", "lesson": "Bài 9 · Thời tiết & sức khỏe", "level": "A1"}, {"w": "住", "p": "zhù", "v": "ở, sống", "e": "我住在宿舍。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "宿舍", "p": "sùshè", "v": "ký túc xá", "e": "宿舍很方便。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "房間", "p": "fángjiān", "v": "phòng", "e": "房間很乾淨。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "門", "p": "mén", "v": "cửa", "e": "請開門。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "開", "p": "kāi", "v": "mở", "e": "開燈。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "關", "p": "guān", "v": "đóng, tắt", "e": "關門。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "看", "p": "kàn", "v": "xem, nhìn", "e": "看電視。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "電視", "p": "diànshì", "v": "ti vi", "e": "看新聞。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "電影", "p": "diànyǐng", "v": "phim", "e": "電影很好看。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "音樂", "p": "yīnyuè", "v": "âm nhạc", "e": "聽音樂。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "喜歡", "p": "xǐhuān", "v": "thích", "e": "我喜歡台灣。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "愛", "p": "ài", "v": "yêu, thích", "e": "我愛我的家。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "做", "p": "zuò", "v": "làm", "e": "做功課。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "工作", "p": "gōngzuò", "v": "công việc, làm việc", "e": "爸爸在工作。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "忙", "p": "máng", "v": "bận", "e": "我很忙。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "有空", "p": "yǒukòng", "v": "có rảnh", "e": "你有空嗎？", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "一起", "p": "yìqǐ", "v": "cùng nhau", "e": "一起去吃飯。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "幫忙", "p": "bāngmáng", "v": "giúp đỡ", "e": "謝謝幫忙。", "lesson": "Bài 10 · Sinh hoạt hằng ngày", "level": "A1"}, {"w": "旅行", "p": "lǚxíng", "v": "du lịch", "e": "我喜歡旅行。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "夜市", "p": "yèshì", "v": "chợ đêm", "e": "夜市有很多小吃。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "小吃", "p": "xiǎochī", "v": "món ăn vặt", "e": "台灣小吃很有名。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "珍珠奶茶", "p": "zhēnzhū nǎichá", "v": "trà sữa trân châu", "e": "珍珠奶茶很好喝。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "飯店", "p": "fàndiàn", "v": "khách sạn", "e": "飯店在車站旁邊。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "地圖", "p": "dìtú", "v": "bản đồ", "e": "看地圖找路。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "護照", "p": "hùzhào", "v": "hộ chiếu", "e": "護照不要弄丟。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "簽證", "p": "qiānzhèng", "v": "thị thực", "e": "辦簽證。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "行李", "p": "xínglǐ", "v": "hành lý", "e": "行李很重。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "照片", "p": "zhàopiàn", "v": "ảnh", "e": "拍照片。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "風景", "p": "fēngjǐng", "v": "phong cảnh", "e": "風景很美。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "海", "p": "hǎi", "v": "biển", "e": "去海邊玩。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "山", "p": "shān", "v": "núi", "e": "爬山運動。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "溫泉", "p": "wēnquán", "v": "suối nước nóng", "e": "泡溫泉很舒服。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "廟", "p": "miào", "v": "chùa, miếu", "e": "廟裡很多人。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "紀念品", "p": "jìniànpǐn", "v": "quà lưu niệm", "e": "買紀念品。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "導遊", "p": "dǎoyóu", "v": "hướng dẫn viên", "e": "導遊介紹得很清楚。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "出發", "p": "chūfā", "v": "khởi hành", "e": "明天出發。", "lesson": "Bài 11 · Du lịch Đài Loan", "level": "A2"}, {"w": "打算", "p": "dǎsuàn", "v": "dự định", "e": "我打算去台灣讀書。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "希望", "p": "xīwàng", "v": "hy vọng", "e": "希望你成功。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "覺得", "p": "juéde", "v": "cảm thấy, cho rằng", "e": "我覺得很好。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "應該", "p": "yīnggāi", "v": "nên", "e": "應該多練習。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "需要", "p": "xūyào", "v": "cần", "e": "我需要幫忙。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "努力", "p": "nǔlì", "v": "nỗ lực", "e": "努力學習。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "進步", "p": "jìnbù", "v": "tiến bộ", "e": "你的中文進步了。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "練習", "p": "liànxí", "v": "luyện tập", "e": "每天練習說中文。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "機會", "p": "jīhuì", "v": "cơ hội", "e": "這是好機會。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "經驗", "p": "jīngyàn", "v": "kinh nghiệm", "e": "工作經驗很重要。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "公司", "p": "gōngsī", "v": "công ty", "e": "他在公司上班。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "上班", "p": "shàngbān", "v": "đi làm", "e": "八點上班。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "下班", "p": "xiàbān", "v": "tan làm", "e": "六點下班。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "會議", "p": "huìyì", "v": "cuộc họp", "e": "下午開會。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "報告", "p": "bàogào", "v": "báo cáo", "e": "寫報告。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "準備", "p": "zhǔnbèi", "v": "chuẩn bị", "e": "準備考試。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "完成", "p": "wánchéng", "v": "hoàn thành", "e": "功課完成了。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "成功", "p": "chénggōng", "v": "thành công", "e": "祝你成功。", "lesson": "Bài 12 · Công việc & kế hoạch", "level": "A2"}, {"w": "高興", "p": "gāoxìng", "v": "vui mừng", "e": "見到你很高興。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "難過", "p": "nánguò", "v": "buồn", "e": "他很難過。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "生氣", "p": "shēngqì", "v": "tức giận", "e": "不要生氣。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "擔心", "p": "dānxīn", "v": "lo lắng", "e": "我很擔心。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "緊張", "p": "jǐnzhāng", "v": "căng thẳng", "e": "考試很緊張。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "有趣", "p": "yǒuqù", "v": "thú vị", "e": "這本書很有趣。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "無聊", "p": "wúliáo", "v": "nhàm chán", "e": "太無聊了。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "方便", "p": "fāngbiàn", "v": "tiện lợi", "e": "捷運很方便。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "麻煩", "p": "máfan", "v": "phiền phức", "e": "太麻煩了。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "重要", "p": "zhòngyào", "v": "quan trọng", "e": "健康最重要。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "容易", "p": "róngyì", "v": "dễ", "e": "中文不容易。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "難", "p": "nán", "v": "khó", "e": "這題很難。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "快", "p": "kuài", "v": "nhanh", "e": "說得太快了。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "慢", "p": "màn", "v": "chậm", "e": "請說慢一點。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "新", "p": "xīn", "v": "mới", "e": "新手機。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "舊", "p": "jiù", "v": "cũ", "e": "舊衣服。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "漂亮", "p": "piàoliang", "v": "đẹp", "e": "她很漂亮。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "聰明", "p": "cōngmíng", "v": "thông minh", "e": "他很聰明。", "lesson": "Bài 13 · Cảm xúc & tính cách", "level": "A2"}, {"w": "城市", "p": "chéngshì", "v": "thành phố", "e": "台北是很大的城市。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "台北", "p": "Táiběi", "v": "Đài Bắc", "e": "台北有很多夜市。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "台南", "p": "Táinán", "v": "Đài Nam", "e": "台南小吃有名。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "高雄", "p": "Gāoxióng", "v": "Cao Hùng", "e": "高雄在南邊。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "公園", "p": "gōngyuán", "v": "công viên", "e": "公園裡散步。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "市場", "p": "shìchǎng", "v": "chợ", "e": "市場買菜。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "銀行", "p": "yínháng", "v": "ngân hàng", "e": "銀行換錢。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "郵局", "p": "yóujú", "v": "bưu điện", "e": "郵局寄包裹。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "圖書館", "p": "túshūguǎn", "v": "thư viện", "e": "圖書館讀書。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "廚房", "p": "chúfáng", "v": "nhà bếp", "e": "廚房做飯。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "浴室", "p": "yùshì", "v": "phòng tắm", "e": "浴室洗澡。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "冷氣", "p": "lěngqì", "v": "máy lạnh", "e": "開冷氣。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "冰箱", "p": "bīngxiāng", "v": "tủ lạnh", "e": "冰箱裡有牛奶。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "桌子", "p": "zhuōzi", "v": "bàn", "e": "桌子上有書。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "椅子", "p": "yǐzi", "v": "ghế", "e": "椅子很舒服。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "乾淨", "p": "gānjìng", "v": "sạch sẽ", "e": "房間很乾淨。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "安靜", "p": "ānjìng", "v": "yên tĩnh", "e": "圖書館很安靜。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}, {"w": "熱鬧", "p": "rènào", "v": "náo nhiệt", "e": "夜市很熱鬧。", "lesson": "Bài 14 · Nhà ở & thành phố", "level": "A2"}], "radicals": [{"r": "人", "p": "rén", "v": "người", "ex": "你 他", "form": "亻"}, {"r": "口", "p": "kǒu", "v": "miệng", "ex": "吃 喝", "form": "口"}, {"r": "女", "p": "nǚ", "v": "nữ", "ex": "她 媽", "form": "女"}, {"r": "子", "p": "zǐ", "v": "con", "ex": "學 字", "form": "子"}, {"r": "心", "p": "xīn", "v": "tim", "ex": "想 愛", "form": "忄"}, {"r": "手", "p": "shǒu", "v": "tay", "ex": "打 找", "form": "扌"}, {"r": "水", "p": "shuǐ", "v": "nước", "ex": "河 海", "form": "氵"}, {"r": "火", "p": "huǒ", "v": "lửa", "ex": "熱 燈", "form": "火"}, {"r": "木", "p": "mù", "v": "cây, gỗ", "ex": "林 桌", "form": "木"}, {"r": "日", "p": "rì", "v": "mặt trời, ngày", "ex": "明 早", "form": "日"}, {"r": "月", "p": "yuè", "v": "mặt trăng, tháng", "ex": "明 朋", "form": "月"}, {"r": "山", "p": "shān", "v": "núi", "ex": "島 岸", "form": "山"}, {"r": "田", "p": "tián", "v": "ruộng", "ex": "男 留", "form": "田"}, {"r": "目", "p": "mù", "v": "mắt", "ex": "看 眼", "form": "目"}, {"r": "耳", "p": "ěr", "v": "tai", "ex": "聽 聞", "form": "耳"}, {"r": "言", "p": "yán", "v": "lời nói", "ex": "說 語", "form": "言"}, {"r": "食", "p": "shí", "v": "ăn", "ex": "飯 飲", "form": "食"}, {"r": "車", "p": "chē", "v": "xe", "ex": "輛 輸", "form": "車"}, {"r": "門", "p": "mén", "v": "cửa", "ex": "開 關", "form": "門"}, {"r": "雨", "p": "yǔ", "v": "mưa", "ex": "雪 電", "form": "雨"}, {"r": "金", "p": "jīn", "v": "kim loại, vàng", "ex": "錢 銀", "form": "金"}, {"r": "土", "p": "tǔ", "v": "đất", "ex": "地 場", "form": "土"}, {"r": "大", "p": "dà", "v": "lớn", "ex": "天 太", "form": "大"}, {"r": "小", "p": "xiǎo", "v": "nhỏ", "ex": "少 尖", "form": "小"}, {"r": "力", "p": "lì", "v": "sức", "ex": "男 動", "form": "力"}, {"r": "刀", "p": "dāo", "v": "dao", "ex": "分 切", "form": "刂"}, {"r": "足", "p": "zú", "v": "chân", "ex": "跑 路", "form": "足"}, {"r": "糸", "p": "mì", "v": "sợi, tơ", "ex": "紅 紙", "form": "糸"}, {"r": "衣", "p": "yī", "v": "áo", "ex": "裝 裙", "form": "衣"}, {"r": "貝", "p": "bèi", "v": "vỏ sò, tiền", "ex": "買 貴", "form": "貝"}, {"r": "走", "p": "zǒu", "v": "đi", "ex": "起 超", "form": "走"}, {"r": "辵", "p": "chuò", "v": "đi xa", "ex": "道 遠", "form": "辶"}, {"r": "邑", "p": "yì", "v": "ấp, thành", "ex": "都 部", "form": "阝"}, {"r": "阜", "p": "fù", "v": "gò đất", "ex": "院 隊", "form": "阝"}, {"r": "頁", "p": "yè", "v": "trang, đầu", "ex": "頭 顏", "form": "頁"}, {"r": "馬", "p": "mǎ", "v": "ngựa", "ex": "騎 驗", "form": "馬"}, {"r": "魚", "p": "yú", "v": "cá", "ex": "鮮 鯨", "form": "魚"}, {"r": "鳥", "p": "niǎo", "v": "chim", "ex": "雞 鴨", "form": "鳥"}, {"r": "草", "p": "cǎo", "v": "cỏ", "ex": "茶 花", "form": "艹"}, {"r": "竹", "p": "zhú", "v": "tre", "ex": "筆 笑", "form": "竹"}, {"r": "米", "p": "mǐ", "v": "gạo", "ex": "粉 糖", "form": "米"}, {"r": "石", "p": "shí", "v": "đá", "ex": "破 硬", "form": "石"}, {"r": "示", "p": "shì", "v": "chỉ bày, thần", "ex": "禮 神", "form": "礻"}, {"r": "病", "p": "bìng", "v": "bệnh", "ex": "痛 瘦", "form": "疒"}, {"r": "穴", "p": "xué", "v": "hang", "ex": "空 窗", "form": "穴"}, {"r": "立", "p": "lì", "v": "đứng", "ex": "站 音", "form": "立"}, {"r": "行", "p": "xíng", "v": "đi, hàng", "ex": "街 術", "form": "行"}, {"r": "見", "p": "jiàn", "v": "thấy", "ex": "視 覺", "form": "見"}, {"r": "角", "p": "jiǎo", "v": "sừng, góc", "ex": "解 觸", "form": "角"}, {"r": "骨", "p": "gǔ", "v": "xương", "ex": "體 髓", "form": "骨"}, {"r": "鬼", "p": "guǐ", "v": "ma", "ex": "魂 魅", "form": "鬼"}, {"r": "黑", "p": "hēi", "v": "đen", "ex": "點 默", "form": "黑"}, {"r": "龍", "p": "lóng", "v": "rồng", "ex": "龍", "form": "龍"}, {"r": "龜", "p": "guī", "v": "rùa", "ex": "龜", "form": "龜"}], "shadow": [{"z": "你好，我想學中文。", "p": "nǐhǎo, wǒ xiǎng xué Zhōngwén.", "v": "Xin chào, tôi muốn học tiếng Trung."}, {"z": "請問，捷運站在哪裡？", "p": "qǐngwèn, jiéyùn zhàn zài nǎlǐ?", "v": "Cho hỏi, ga tàu điện ngầm ở đâu?"}, {"z": "我要一杯珍珠奶茶，半糖少冰。", "p": "wǒ yào yì bēi zhēnzhū nǎichá, bàn táng shǎo bīng.", "v": "Cho tôi một ly trà sữa trân châu, nửa đường ít đá."}, {"z": "謝謝你的幫忙。", "p": "xièxie nǐ de bāngmáng.", "v": "Cảm ơn bạn đã giúp."}, {"z": "我打算明年去台灣讀書。", "p": "wǒ dǎsuàn míngnián qù Táiwān dúshū.", "v": "Tôi dự định năm sau đi Đài Loan học."}, {"z": "今天天氣很好，我們去夜市吧。", "p": "jīntiān tiānqì hěn hǎo, wǒmen qù yèshì ba.", "v": "Hôm nay trời đẹp, mình đi chợ đêm nhé."}, {"z": "請說慢一點，我聽不懂。", "p": "qǐng shuō màn yìdiǎn, wǒ tīng bù dǒng.", "v": "Nói chậm một chút, tôi nghe không hiểu."}, {"z": "這多少錢？可以刷卡嗎？", "p": "zhè duōshǎo qián? kěyǐ shuākǎ ma?", "v": "Cái này bao nhiêu tiền? Quẹt thẻ được không?"}, {"z": "我每天練習說中文。", "p": "wǒ měitiān liànxí shuō Zhōngwén.", "v": "Tôi luyện nói tiếng Trung mỗi ngày."}, {"z": "歡迎來到台灣，祝你旅行愉快。", "p": "huānyíng láidào Táiwān, zhù nǐ lǚxíng yúkuài.", "v": "Chào mừng đến Đài Loan, chúc bạn du lịch vui vẻ."}]};
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("baonese_"+k))??d}catch(e){return d}},set(k,v){localStorage.setItem("baonese_"+k,JSON.stringify(v))}};
 let known=new Set(store.get("known",[])), wrong=new Set(store.get("wrong",[]));
-function save(){store.set("known",[...known]);store.set("wrong",[...wrong]);renderStats()}
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>';
+const SHUF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>';
+const REP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
+function save(){store.set("known",[...known]);store.set("wrong",[...wrong]);renderStats();renderLevels()}
 function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="zh-TW";u.rate=.82;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const LEVELS=[
- ["Novice","Chuẩn bị","~300 từ","Làm quen thanh điệu, chào hỏi, số đếm. Học ngay trong Bài 1–2."],
- ["Band A · Level 1","A1","~500 từ","180 từ Baonese Bài 1–10; mục tiêu sống sót hằng ngày ở Đài Loan."],
- ["Band A · Level 2","A2","~1.000 từ","72 từ Baonese: du lịch, công việc, cảm xúc, thành phố. Bài 11–14."],
- ["Band B · Level 3","B1","~2.500 từ","Khung lộ trình: học thuật cơ bản, tin tức ngắn, viết đoạn. Sắp mở."],
- ["Band B · Level 4","B2","~5.000 từ","Khung lộ trình: tranh luận, công việc chuyên môn. Sắp mở."],
- ["Band C · Level 5–6","C1–C2","~8.000 từ","Khung lộ trình: học thuật và nghề nghiệp nâng cao. Sắp mở."]];
-$("levels").innerHTML=LEVELS.map((l,i)=>{
+ ["Novice","Chuẩn bị","~300 từ","萌","#2a9d8f","Làm quen thanh điệu, chào hỏi, số đếm. Học ngay trong Bài 1–2."],
+ ["Band A · Level 1","A1","~500 từ","入","#c1272d","180 từ Baonese Bài 1–10; mục tiêu sống sót hằng ngày ở Đài Loan."],
+ ["Band A · Level 2","A2","~1.000 từ","基","#d97706","72 từ Baonese: du lịch, công việc, cảm xúc, thành phố. Bài 11–14."],
+ ["Band B · Level 3","B1","~2.500 từ","進","#7c3aed","Khung lộ trình: học thuật cơ bản, tin tức ngắn, viết đoạn. Sắp mở."],
+ ["Band B · Level 4","B2","~5.000 từ","高","#1d6fb8","Khung lộ trình: tranh luận, công việc chuyên môn. Sắp mở."],
+ ["Band C · Level 5–6","C1–C2","~8.000 từ","巔","#a31621","Khung lộ trình: học thuật và nghề nghiệp nâng cao. Sắp mở."]];
+function renderLevels(){$("levels").innerHTML=LEVELS.map((l,i)=>{
  const pool=i<2?DATA.words.filter(w=>w.level==="A1"):i===2?DATA.words.filter(w=>w.level==="A2"):[];
- const pct=pool.length?Math.round(100*pool.filter(w=>known.has(w.w)).length/pool.length):0;
- return `<div class="tile"><b>${l[0]}</b><small>${l[1]} · mục tiêu ${l[2]}</small><small>${l[3]}</small><div class="bar"><i style="width:${pct}%"></i></div><small>${pool.length?`Đã thuộc ${pool.filter(w=>known.has(w.w)).length}/${pool.length} từ (${pct}%)`:"Chưa mở dữ liệu"}</small></div>`}).join("");
-function renderStats(){$("stats").textContent=`Đã thuộc ${known.size}/${DATA.words.length} từ · hộp ôn lại ${wrong.size} từ`}
-const TABS=[["levels","Cấp bậc"],["lessons","Bài học"],["flash","Flashcard"],["quiz","Quiz"],["review","Ôn lại"],["dict","Từ điển"],["pinyin","Pinyin"],["radicals","Bộ thủ"],["shadow","Shadowing"]];
-$("nav").innerHTML=TABS.map(([k,n],i)=>`<button data-t="${k}" class="${i===0?"on":""}">${n}</button>`).join("");
-$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;
- document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
- document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+b.dataset.t));
- if(b.dataset.t==="review")renderReview()};
+ const done=pool.filter(w=>known.has(w.w)).length;
+ const pct=pool.length?Math.round(100*done/pool.length):0;
+ return `<div class="tile"><div class="badge" style="background:radial-gradient(circle at 50% 40%,${l[4]}cc,${l[4]})">${l[3]}</div>
+ <b>${l[0]}</b><small>${l[1]} · mục tiêu <span class="goal">${l[2]}</span></small><small>${l[5]}</small>
+ <div class="bar"><i style="width:${pct}%"></i></div>
+ <small>${pool.length?`Đã thuộc ${done}/${pool.length} từ (${pct}%)`:"Chưa mở dữ liệu"}</small></div>`}).join("")}
+function renderStats(){
+ const pct=Math.round(100*known.size/DATA.words.length);
+ $("heroStats").innerHTML=
+  `<div class="stat"><b>${known.size}/${DATA.words.length}</b><span>từ đã thuộc (${pct}%)</span></div>
+   <div class="stat"><b>${wrong.size}</b><span>từ trong hộp ôn lại</span></div>
+   <div class="stat"><b>14</b><span>bài học Band A</span></div>
+   <div class="stat"><b>${DATA.radicals.length}</b><span>bộ thủ cơ bản</span></div>`;
+ const s=$("stats");if(s)s.textContent=`Đã thuộc ${known.size}/${DATA.words.length} từ · hộp ôn lại ${wrong.size} từ`}
+const TABS=[["levels","級","Cấp bậc"],["lessons","課","Bài học"],["flash","卡","Flashcard"],["quiz","試","Quiz"],["review","溫","Ôn lại"],["dict","典","Từ điển"],["pinyin","音","Pinyin"],["radicals","部","Bộ thủ"],["shadow","影","Shadowing"]];
+$("nav").innerHTML=TABS.map(([k,z,n],i)=>`<button data-t="${k}" class="${i===0?"on":""}"><span class="nz">${z}</span>${n}</button>`).join("");
+function goTab(k){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===k));
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+k));
+ if(k==="review")renderReview();
+ window.scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"})}
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b)goTab(b.dataset.t)};
 document.querySelector("section").classList.add("on");
+$("continueBtn").onclick=()=>goTab(wrong.size?"review":"flash");
 $("togglePy").onchange=e=>document.body.classList.toggle("hidepy",!e.target.checked);
 const lessons=[...new Set(DATA.words.map(w=>w.lesson))];
 const opts=lessons.map(l=>`<option>${l}</option>`).join("");
 $("lessonSel").innerHTML=opts;$("flashSel").innerHTML=`<option value="">Tất cả từ</option><option value="__wrong">Hộp ôn lại</option>`+opts;
-function wordRow(w){return `<div class="word"><div class="z">${w.w}</div><div style="flex:1"><span class="p">${w.p}</span> · ${w.v}<small>${w.e} · ${w.lesson} · ${w.level}${known.has(w.w)?" · ✓ đã thuộc":""}</small></div><button class="spk" onclick="speak('${w.w}')">🔊</button></div>`}
+$("lessonGrid").innerHTML=lessons.map((l,i)=>{
+ const pool=DATA.words.filter(w=>w.lesson===l),done=pool.filter(w=>known.has(w.w)).length;
+ const pct=Math.round(100*done/pool.length);
+ return `<button class="tile lesson-tile" data-l="${l}"><span class="no">第${i+1}課 · BÀI ${i+1}</span>
+ <b>${l.split("·")[1]?.trim()||l}</b><small><span class="cnt">${pool.length} từ</span> · ${pool[0].level} · đã thuộc ${done}</small>
+ <div class="bar"><i style="width:${pct}%"></i></div></button>`}).join("");
+$("lessonGrid").onclick=e=>{const t=e.target.closest("[data-l]");if(!t)return;
+ $("lessonSel").value=t.dataset.l;renderLesson();
+ $("lessonWords").scrollIntoView({behavior:"smooth",block:"start"})};
+function wordRow(w){return `<div class="word"><div class="z">${w.w}</div><div style="flex:1"><span class="p">${w.p}</span> · ${w.v}<small>${w.e} · ${w.lesson} · ${w.level}${known.has(w.w)?' · <span class="known-tag">✓ đã thuộc</span>':""}</small></div><button class="spk" aria-label="Nghe ${w.w}" onclick="speak('${w.w}')">${SPK}</button></div>`}
 function renderLesson(){$("lessonWords").innerHTML=DATA.words.filter(w=>w.lesson===$("lessonSel").value).map(wordRow).join("")}
 $("lessonSel").onchange=renderLesson;renderLesson();
 /* flashcard */
 let deck=[],di=0,flipped=false;
+$("shuffleBtn").innerHTML=SHUF+" Xáo thẻ";
+$("listenBtn").innerHTML=SPK+" Nghe";
 function buildDeck(){const v=$("flashSel").value;
  deck=v==="__wrong"?DATA.words.filter(w=>wrong.has(w.w)):v?DATA.words.filter(w=>w.lesson===v):[...DATA.words];
  di=0;flipped=false;showCard()}
 function showCard(){const w=deck[di];
- $("face").innerHTML=!w?`<div class="vi">Hộp ôn lại trống. Giỏi lắm!</div>`:
-  flipped?`<div class="hanzi">${w.w}</div><div class="py">${w.p}</div><div class="vi">${w.v}</div><div class="ex">${w.e}</div>`
-         :`<div class="hanzi">${w.w}</div><div class="py">${w.p}</div><div class="mut">Bấm thẻ để xem nghĩa</div>`;
+ $("flashInner").classList.toggle("flipped",flipped);
+ $("faceFront").innerHTML=!w?`<div class="vi">Hộp ôn lại trống. Giỏi lắm!</div><div class="hint">好棒！hǎobàng</div>`
+  :`<span class="seal corner">${w.level}</span><div class="hanzi">${w.w}</div><div class="py">${w.p}</div><div class="hint">Bấm thẻ để lật xem nghĩa · 翻卡</div>`;
+ $("faceBack").innerHTML=!w?`<div class="vi">Tiếp tục học bài mới thôi.</div>`
+  :`<span class="seal corner">${w.level}</span><div class="hanzi" style="font-size:clamp(44px,10vw,64px)">${w.w}</div><div class="py">${w.p}</div><div class="vi">${w.v}</div><div class="ex">${w.e}</div>`;
  $("flashInfo").textContent=w?`Thẻ ${di+1}/${deck.length} · ${w.lesson} · ${w.level}`:""}
-$("face").onclick=()=>{flipped=!flipped;showCard()};
+$("flashInner").onclick=()=>{flipped=!flipped;showCard()};
 $("flashSel").onchange=buildDeck;
 $("shuffleBtn").onclick=()=>{deck.sort(()=>Math.random()-.5);di=0;flipped=false;showCard()};
 $("listenBtn").onclick=()=>deck[di]&&speak(deck[di].w);
@@ -141,8 +363,8 @@ function quiz(mode){const w=DATA.words[Math.floor(Math.random()*DATA.words.lengt
  const pool=DATA.words.filter(x=>x.w!==w.w).sort(()=>Math.random()-.5).slice(0,3);
  const choices=[w,...pool].sort(()=>Math.random()-.5);
  $("quizBox").innerHTML=(mode==="mean"
-   ?`<div class="hanzi" style="font-size:48px">${w.w}</div><div class="py">${w.p}</div><p>Nghĩa là gì?</p>`
-   :`<p>Nghe rồi chọn chữ đúng:</p><button class="btn big" id="qPlay">🔊 Nghe từ</button>`)
+   ?`<div class="quiz-hanzi">${w.w}</div><div class="py" style="text-align:center">${w.p}</div><p style="text-align:center">Nghĩa là gì?</p>`
+   :`<p style="text-align:center">Nghe rồi chọn chữ đúng:</p><div style="text-align:center"><button class="btn big gold" id="qPlay">${SPK} Nghe từ</button></div>`)
   +choices.map(c=>`<button class="opt" data-w="${c.w}">${mode==="mean"?c.v:c.w+" · "+c.v}</button>`).join("")
   +`<p class="mut">Điểm phiên này: ${qScore}/${qTotal}</p>`;
  const play=$("qPlay");if(play){play.onclick=()=>speak(w.w);speak(w.w)}
@@ -167,8 +389,8 @@ $("tones").innerHTML=["mā 媽","má 麻","mǎ 馬","mà 罵","ma 嗎"].map(x=>c
 $("initials").innerHTML="b p m f d t n l g k h j q x zh ch sh r z c s y w".split(" ").map(x=>chip(x,x+"a")).join("");
 $("finals").innerHTML="a o e i u ü ai ei ao ou an en ang eng ong ia ie iao iu ian in iang ing iong ua uo uai ui uan un uang ueng üe üan ün er".split(" ").map(x=>chip(x,x)).join("");
 /* radicals */
-$("radGrid").innerHTML=DATA.radicals.map(r=>`<div class="tile rad"><div class="z">${r.r}</div><div class="py" style="font-size:17px">${r.p}</div><small>bộ ${r.v}</small><small>Ví dụ: ${r.ex}</small><button class="spk" onclick="speak('${r.r}')">🔊</button></div>`).join("");
+$("radGrid").innerHTML=DATA.radicals.map(r=>`<div class="tile rad"><div class="z">${r.r}</div><div class="py">${r.p}</div><small>bộ ${r.v}</small>${r.form&&r.form!==r.r?`<small class="form">dạng biến thể: ${r.form}</small>`:""}<small>Ví dụ: ${r.ex}</small><button class="spk" aria-label="Nghe bộ ${r.r}" onclick="speak('${r.r}')">${SPK}</button></div>`).join("");
 /* shadowing */
-$("shadowOut").innerHTML=DATA.shadow.map((s,i)=>`<div class="card"><div style="font-size:26px;font-weight:700">${s.z}</div><div class="py" style="font-size:18px">${s.p}</div><p class="mut">${s.v}</p><button class="btn" onclick="speak(DATA.shadow[${i}].z)">🔊 Nghe</button> <button class="btn" onclick="speak(DATA.shadow[${i}].z);setTimeout(()=>speak(DATA.shadow[${i}].z),2600)">🔁 Nghe 2 lần</button></div>`).join("");
-renderStats();
+$("shadowOut").innerHTML=DATA.shadow.map((s,i)=>`<div class="card"><div class="shadow-z">${s.z}</div><div class="shadow-p">${s.p}</div><p class="mut">${s.v}</p><button class="btn gold" onclick="speak(DATA.shadow[${i}].z)">${SPK} Nghe</button> <button class="btn" onclick="speak(DATA.shadow[${i}].z);setTimeout(()=>speak(DATA.shadow[${i}].z),2600)">${REP} Nghe 2 lần</button></div>`).join("");
+renderLevels();renderStats();
 </script></body></html>
