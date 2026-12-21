@@ -233,6 +233,97 @@ nav button .cnt-badge{background:var(--lacquer2);color:#fff3d6;border-radius:99p
  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
  html{scroll-behavior:auto}
 }
+
+/* ===== pinyin chart ===== */
+.py-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.py-controls .grow{flex:1 1 220px}
+.py-detail{position:sticky;top:64px;z-index:12}
+.py-detail-in{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.py-big{font-size:clamp(40px,8vw,58px);font-weight:800;color:var(--gold2);line-height:1}
+.py-big small{display:block;font-size:20px;color:var(--jade2);font-family:"Noto Serif TC",serif;margin-top:6px;letter-spacing:.15em}
+.py-parts{color:var(--mut);line-height:1.7}
+.py-parts b{color:var(--cream)}
+.py-tones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tone-btn{flex:1 1 96px;background:rgba(247,236,212,.06);border:1px solid var(--line);border-radius:14px;
+ color:var(--cream);font-family:inherit;padding:10px 8px;cursor:pointer;transition:.15s;min-height:58px}
+.tone-btn:hover{border-color:var(--gold);background:rgba(212,175,55,.14);transform:translateY(-1px)}
+.tone-btn b{display:block;font-size:21px;color:var(--gold2)}
+.tone-btn small{color:var(--mut)}
+.tone-btn .ex-zh{font-family:"Noto Serif TC",serif;font-size:17px;color:var(--cream)}
+.py-wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:18px;
+ background:linear-gradient(165deg,rgba(247,236,212,.07),rgba(18,11,8,.6));
+ box-shadow:0 14px 34px rgba(0,0,0,.32);-webkit-overflow-scrolling:touch}
+table.py-chart{border-collapse:separate;border-spacing:0;min-width:100%}
+.py-chart th,.py-chart td{padding:0;text-align:center;border-right:1px solid rgba(212,175,55,.14);
+ border-bottom:1px solid rgba(212,175,55,.14)}
+.py-chart thead th{position:sticky;top:0;z-index:6;background:#2b1408;color:var(--gold2);
+ font-size:15px;padding:9px 4px;min-width:66px}
+.py-chart thead th small{display:block;color:var(--jade2);font-family:"Noto Serif TC",serif;font-weight:600;font-size:12.5px;margin-top:2px}
+.py-chart tbody th{position:sticky;left:0;z-index:5;background:#2b1408;color:var(--cream);
+ font-size:17px;padding:8px 6px;min-width:62px;box-shadow:4px 0 10px rgba(0,0,0,.35)}
+.py-chart tbody th small{display:block;color:var(--jade2);font-family:"Noto Serif TC",serif;font-weight:600;font-size:13px}
+.py-chart thead th.corner{left:0;z-index:8;background:linear-gradient(145deg,var(--lacquer2),#7d0f18);color:#ffe9d2;
+ font-family:"Noto Serif TC",serif;font-size:16px;min-width:62px}
+.py-chart thead th.corner small{color:var(--gold2);font-family:inherit}
+.py-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;
+ min-height:54px;background:transparent;border:0;color:var(--cream);font-family:inherit;cursor:pointer;
+ font-size:16.5px;font-weight:600;padding:6px 2px;transition:background .12s}
+.py-cell small{color:var(--mut);font-family:"Noto Serif TC",serif;font-size:12.5px;font-weight:500;letter-spacing:.06em}
+.py-cell:hover{background:rgba(212,175,55,.16)}
+.py-cell.sel{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#3a1602;box-shadow:inset 0 0 0 2px #fff3d6}
+.py-cell.sel small{color:#7d0f18;font-weight:700}
+.py-cell.hit{background:rgba(87,199,180,.28)}
+.py-empty{color:rgba(201,169,138,.4);font-size:15px;min-height:54px;display:flex;align-items:center;justify-content:center}
+.py-wrap.hide-zy .zy{display:none}
+.py-wrap.hide-py .syl{display:none}
+.py-count{color:var(--mut);font-size:14px}
+@media(max-width:600px){
+ .py-detail{top:58px}
+ .py-chart thead th{min-width:60px;font-size:14px}
+ .py-chart tbody th{min-width:54px;font-size:15px}
+ .py-cell{min-height:50px;font-size:15.5px}
+}
+
+
+/* ===== sidebar dọc bên trái ===== */
+body{padding-left:232px}
+nav{position:fixed;left:0;top:0;bottom:0;width:232px;z-index:40;margin:0;overflow-y:auto;overflow-x:hidden;
+ background:linear-gradient(180deg,rgba(43,20,8,.97),rgba(22,13,10,.97));
+ border-right:1px solid var(--line);border-bottom:0;box-shadow:12px 0 34px rgba(0,0,0,.4);
+ scrollbar-width:thin;scrollbar-color:rgba(212,175,55,.45) transparent}
+.side-logo{display:flex;align-items:center;gap:11px;padding:20px 18px 16px;border-bottom:1px solid rgba(212,175,55,.22)}
+.side-logo .seal{width:46px;height:46px;font-size:16px;flex:0 0 auto}
+.side-logo b{display:block;font-size:21px;line-height:1.1;background:linear-gradient(92deg,var(--gold2),var(--gold));
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.side-logo small{display:block;color:var(--mut);font-size:11.5px;letter-spacing:.14em;margin-top:3px;text-transform:uppercase}
+.nav-in{max-width:none;margin:0;padding:14px 12px 22px;display:flex;flex-direction:column;gap:7px;overflow:visible}
+nav button{width:100%;justify-content:flex-start;border-radius:14px;padding:11px 13px;font-size:15.5px;text-align:left;position:relative}
+nav button .nz{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 auto;
+ border:1px solid rgba(212,175,55,.4);border-radius:9px;background:rgba(163,22,33,.28);font-size:17px}
+nav button.on .nz{background:rgba(255,233,210,.18);border-color:var(--gold2)}
+nav button .cnt-badge{margin-left:auto}
+header,main,footer{max-width:1060px}
+.py-detail{top:12px}
+@media(max-width:900px){
+ body{padding-left:196px}nav{width:196px}
+ .side-logo{padding:16px 13px 13px}.side-logo b{font-size:18px}
+ nav button{font-size:14.5px;padding:10px 10px}
+}
+@media(max-width:640px){
+ body{padding-left:68px}nav{width:68px}
+ .side-logo{flex-direction:column;padding:14px 6px 12px;gap:7px}
+ .side-logo .seal{width:40px;height:40px;font-size:14px}
+ .side-logo .side-name{display:none}
+ .nav-in{padding:12px 8px 20px;gap:8px;align-items:center}
+ nav button{width:52px;height:52px;min-height:52px;justify-content:center;padding:0;border-radius:15px}
+ nav button .nz{width:36px;height:36px;font-size:19px}
+ nav button .nl{display:none}
+ nav button .cnt-badge{position:absolute;top:-5px;right:-5px;margin:0;padding:0 6px;font-size:11px;line-height:19px;
+  box-shadow:0 3px 9px rgba(0,0,0,.45)}
+ header{padding:12px 12px 2px}main{padding:6px 12px 52px}footer{padding:0 12px 40px}
+ .py-detail{top:8px}
+}
+
 </style></head><body>
 <header>
  <div class="hero">
@@ -252,7 +343,7 @@ nav button .cnt-badge{background:var(--lacquer2);color:#fff3d6;border-radius:99p
   <div class="hero-stats" id="heroStats"></div>
  </div>
 </header>
-<nav><div class="nav-in" id="nav"></div></nav>
+<nav aria-label="Mục lục Baonese"><div class="side-logo"><span class="seal" aria-hidden="true">寶<br>印</span><span class="side-name"><b>Baonese</b><small>寶尼斯 · TOCFL</small></span></div><div class="nav-in" id="nav"></div></nav>
 <main>
 <section id="tab-levels">
  <h2><span class="seal">級</span>Lộ trình theo cấp bậc <small>NOVICE → BAND C</small></h2>
@@ -316,11 +407,18 @@ nav button .cnt-badge{background:var(--lacquer2);color:#fff3d6;border-radius:99p
 </section>
 
 <section id="tab-pinyin">
- <h2><span class="seal">音</span>Bảng pinyin <small>BẤM ĐỂ NGHE</small></h2>
+ <h2><span class="seal">音</span>Bảng pinyin <small>聲母 × 韻母 · KÈM CHÚ ÂM</small></h2>
+ <p class="lead">Bảng âm tiết đầy đủ: hàng là thanh mẫu, cột là vận mẫu, mỗi ô là pinyin kèm chú âm (zhuyin/bopomofo) kiểu Đài Loan. Bấm một ô để nghe đủ 5 thanh điệu. Ô chấm mờ là tổ hợp không tồn tại trong tiếng Trung phổ thông.</p>
+ <div class="py-controls">
+  <div class="grow"><input type="search" id="pyQ" placeholder="Tìm nhanh âm tiết, vd: ban, niang, xue, ㄅㄢ…"></div>
+  <label class="switch"><input type="checkbox" id="toggleZy" checked> Hiện chú âm</label>
+  <label class="switch"><input type="checkbox" id="togglePySyl" checked> Hiện pinyin</label>
+  <span class="py-count" id="pyCount"></span>
+ </div>
+ <div class="card py-detail" id="pyDetail"></div>
+ <div class="py-wrap" id="pyWrap"></div>
  <div class="card"><b>五聲 · 5 thanh điệu</b><div id="tones" style="margin-top:10px"></div>
- <p class="mut">mā má mǎ mà ma — thanh 1 cao đều, thanh 2 lên, thanh 3 xuống rồi lên, thanh 4 xuống mạnh, thanh nhẹ đọc nhẹ.</p></div>
- <div class="card"><b>聲母 · Thanh mẫu (phụ âm đầu)</b><div id="initials" style="margin-top:10px"></div></div>
- <div class="card"><b>韻母 · Vận mẫu (phần vần)</b><div id="finals" style="margin-top:10px"></div></div>
+ <p class="mut">mā má mǎ mà ma — thanh 1 cao đều, thanh 2 lên, thanh 3 xuống rồi lên, thanh 4 xuống mạnh, thanh nhẹ đọc nhẹ. Chú âm Đài Loan ghi thanh 2 là ˊ, thanh 3 là ˇ, thanh 4 là ˋ, thanh nhẹ là ˙ đặt trước âm tiết.</p></div>
 </section>
 
 <section id="tab-radicals">
@@ -383,16 +481,16 @@ function renderStats(){
    <div class="stat"><b>${DATA.radicals.length}</b><span>bộ thủ cơ bản</span></div>`;
  const s=$("stats");if(s)s.textContent=`Đã thuộc ${known.size}/${DATA.words.length} từ · hộp ôn lại ${wrong.size} từ`}
 const TABS=[["levels","級","Cấp bậc"],["lessons","課","Bài học"],["flash","卡","Flashcard"],["quiz","試","Quiz"],["review","溫","Ôn lại"],["dict","典","Từ điển"],["pinyin","音","Pinyin"],["radicals","部","Bộ thủ"],["shadow","影","Shadowing"]];
-$("nav").innerHTML=TABS.map(([k,z,n],i)=>`<button data-t="${k}" class="${i===0?"on":""}"><span class="nz">${z}</span>${n}${k==="review"?'<span class="cnt-badge" id="reviewBadge" hidden></span>':""}</button>`).join("");
+$("nav").innerHTML=TABS.map(([k,z,n],i)=>`<button data-t="${k}" title="${n}" aria-label="${n}" class="${i===0?"on":""}"><span class="nz">${z}</span><span class="nl">${n}</span>${k==="review"?'<span class="cnt-badge" id="reviewBadge" hidden></span>':""}</button>`).join("");
 function renderNavBadge(){const b=$("reviewBadge");if(!b)return;b.hidden=!wrong.size;b.textContent=wrong.size}
 let curTab="levels";
 function goTab(k){curTab=k;store.set("tab",k);
  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===k));
  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+k));
  if(k==="review")renderReview();
- const nav=document.querySelector("nav");
- if(window.scrollY>nav.offsetTop-70)window.scrollTo({top:nav.offsetTop,behavior:"smooth"});
- const on=document.querySelector("nav button.on");if(on)on.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}
+ const main=document.querySelector("main");
+ if(window.scrollY>main.offsetTop)window.scrollTo({top:main.offsetTop-8,behavior:"smooth"});
+ const on=document.querySelector("nav button.on");if(on)on.scrollIntoView({block:"nearest",behavior:"smooth"})}
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)goTab(b.dataset.t)};
 document.querySelector("section").classList.add("on");
 $("continueBtn").onclick=()=>{if(wrong.size){$("flashSel").value="__wrong";buildDeck();goTab("flash")}else goTab("flash")};
@@ -509,11 +607,118 @@ function renderDict(){const q=norm($("dictQ").value.trim());
  $("dictCount").textContent=q?`Tìm thấy ${list.length} từ`:`Hiện 30 từ đầu, gõ để tìm trong ${DATA.words.length} từ (gõ không dấu cũng được, vd: nihao, cam on)`;
  $("dictOut").innerHTML=list.slice(0,60).map(wordRow).join("")||`<p class="mut">Không thấy từ nào khớp. Thử gõ ngắn hơn.</p>`}
 $("dictQ").oninput=renderDict;renderDict();
-/* pinyin */
+/* pinyin chart: initials x finals, pinyin + zhuyin (self-built standard syllable table) */
+const PY_FINALS=["a","o","e","-i","er","ai","ei","ao","ou","an","en","ang","eng","ong",
+ "i","ia","ie","iao","iu","ian","in","iang","ing","iong",
+ "u","ua","uo","uai","ui","uan","un","uang","ueng","ü","üe","üan","ün"];
+const PY_FINAL_ZY={"a":"ㄚ","o":"ㄛ","e":"ㄜ","-i":"","er":"ㄦ","ai":"ㄞ","ei":"ㄟ","ao":"ㄠ","ou":"ㄡ",
+ "an":"ㄢ","en":"ㄣ","ang":"ㄤ","eng":"ㄥ","ong":"ㄨㄥ","i":"ㄧ","ia":"ㄧㄚ","ie":"ㄧㄝ","iao":"ㄧㄠ",
+ "iu":"ㄧㄡ","ian":"ㄧㄢ","in":"ㄧㄣ","iang":"ㄧㄤ","ing":"ㄧㄥ","iong":"ㄩㄥ","u":"ㄨ","ua":"ㄨㄚ",
+ "uo":"ㄨㄛ","uai":"ㄨㄞ","ui":"ㄨㄟ","uan":"ㄨㄢ","un":"ㄨㄣ","uang":"ㄨㄤ","ueng":"ㄨㄥ",
+ "ü":"ㄩ","üe":"ㄩㄝ","üan":"ㄩㄢ","ün":"ㄩㄣ"};
+const PY_INITIALS=[
+ ["","Ø","","a o e er ai ei ao ou an en ang eng i ia ie iao iu ian in iang ing iong u ua uo uai ui uan un uang ueng ü üe üan ün"],
+ ["b","b","ㄅ","a o ai ei ao an en ang eng i ie iao ian in ing u"],
+ ["p","p","ㄆ","a o ai ei ao ou an en ang eng i ie iao ian in ing u"],
+ ["m","m","ㄇ","a o e ai ei ao ou an en ang eng i ie iao iu ian in ing u"],
+ ["f","f","ㄈ","a o ei ou an en ang eng u"],
+ ["d","d","ㄉ","a e ai ei ao ou an en ang eng ong i ie iao iu ian ing u uo ui uan un"],
+ ["t","t","ㄊ","a e ai ao ou an ang eng ong i ie iao ian ing u uo ui uan un"],
+ ["n","n","ㄋ","a e ai ei ao ou an en ang eng ong i ie iao iu ian in iang ing u uo uan ü üe"],
+ ["l","l","ㄌ","a e ai ei ao ou an ang eng ong i ia ie iao iu ian in iang ing u uo uan un ü üe"],
+ ["z","z","ㄗ","a e -i ai ei ao ou an en ang eng ong u uo ui uan un"],
+ ["c","c","ㄘ","a e -i ai ao ou an en ang eng ong u uo ui uan un"],
+ ["s","s","ㄙ","a e -i ai ao ou an en ang eng ong u uo ui uan un"],
+ ["zh","zh","ㄓ","a e -i ai ei ao ou an en ang eng ong u ua uo uai ui uan un uang"],
+ ["ch","ch","ㄔ","a e -i ai ao ou an en ang eng ong u ua uo uai ui uan un uang"],
+ ["sh","sh","ㄕ","a e -i ai ei ao ou an en ang eng u ua uo uai ui uan un uang"],
+ ["r","r","ㄖ","e -i ao ou an en ang eng ong u uo ui uan un"],
+ ["j","j","ㄐ","i ia ie iao iu ian in iang ing iong ü üe üan ün"],
+ ["q","q","ㄑ","i ia ie iao iu ian in iang ing iong ü üe üan ün"],
+ ["x","x","ㄒ","i ia ie iao iu ian in iang ing iong ü üe üan ün"],
+ ["g","g","ㄍ","a e ai ei ao ou an en ang eng ong u ua uo uai ui uan un uang"],
+ ["k","k","ㄎ","a e ai ao ou an en ang eng ong u ua uo uai ui uan un uang"],
+ ["h","h","ㄏ","a e ai ei ao ou an en ang eng ong u ua uo uai ui uan un uang"]];
+const PY_ZERO={"i":"yi","ia":"ya","ie":"ye","iao":"yao","iu":"you","ian":"yan","in":"yin","iang":"yang",
+ "ing":"ying","iong":"yong","u":"wu","ua":"wa","uo":"wo","uai":"wai","ui":"wei","uan":"wan","un":"wen",
+ "uang":"wang","ueng":"weng","ü":"yu","üe":"yue","üan":"yuan","ün":"yun"};
+function pySyllable(init,fin){
+ if(!init)return PY_ZERO[fin]||fin;
+ if(fin==="-i")return init+"i";
+ if("jqx".includes(init)&&fin.startsWith("ü"))return init+"u"+fin.slice(1);
+ return init+fin}
+function pyZhuyin(initZy,fin){return initZy+PY_FINAL_ZY[fin]}
+const PY_TONE_MARKS={"a":"āáǎà","e":"ēéěè","i":"īíǐì","o":"ōóǒò","u":"ūúǔù","ü":"ǖǘǚǜ"};
+function pyTone(syl,tone){
+ if(tone===5)return syl;
+ let idx=-1;
+ if(syl.includes("a"))idx=syl.indexOf("a");
+ else if(syl.includes("e"))idx=syl.indexOf("e");
+ else if(syl.includes("ou"))idx=syl.indexOf("o");
+ else{for(let i=syl.length-1;i>=0;i--)if("aeiouü".includes(syl[i])){idx=i;break}}
+ if(idx<0)return syl;
+ return syl.slice(0,idx)+PY_TONE_MARKS[syl[idx]][tone-1]+syl.slice(idx+1)}
+const pyStrip=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ü/g,"u").replace(/'/g,"");
+/* example characters: single-char words from the 252-word deck + a few curated basics */
+const PY_EX={};
+DATA.words.forEach(w=>{if([...w.w].length===1)PY_EX[pyStrip(w.p)]=PY_EX[pyStrip(w.p)]||w.w});
+Object.assign(PY_EX,{ban:"班",niang:"娘",xue:"學",ma:"媽",ba:"爸",zhong:"中",guo:"國",tai:"臺",wan:"灣",
+ hao:"好",xie:"謝",qing:"請",huan:"歡",ying:"迎",peng:"朋",you:"友",lao:"老",shi:"師",sheng:"生"});
+let pySel=null;
+function pyDetail(init,initLabel,initZy,fin){
+ const syl=pySyllable(init,fin),zy=pyZhuyin(initZy,fin),ex=PY_EX[syl];
+ const toneNames=["thanh 1 · cao đều","thanh 2 · lên","thanh 3 · xuống-lên","thanh 4 · xuống mạnh","thanh nhẹ"];
+ const zyTone=["", "ˊ","ˇ","ˋ","˙"];
+ $("pyDetail").innerHTML=`<div class="py-detail-in">
+  <div class="py-big">${syl}<small>${zy||"—"}</small></div>
+  <div class="py-parts">Thanh mẫu <b>${initLabel}${initZy?" "+initZy:" (âm tiết không thanh mẫu)"}</b> · Vận mẫu <b>${fin} ${PY_FINAL_ZY[fin]}</b>
+  ${ex?`<br>Chữ ví dụ: <b class="zh" style="font-size:24px">${ex}</b> <button class="spk" style="width:38px;height:38px;vertical-align:middle" aria-label="Nghe chữ ${ex}" onclick="speak('${ex}')">${SPK}</button>`:""}
+  <br>Bấm từng thanh để nghe:</div></div>
+  <div class="py-tones">${[1,2,3,4,5].map(t=>{
+    const ts=pyTone(syl,t);
+    const exT=DATA.words.find(w=>[...w.w].length===1&&pyStrip(w.p)===syl&&w.p.toLowerCase()===ts);
+    const say=exT?exT.w:(t===5&&ex?ex:ts);
+    return `<button class="tone-btn" data-say="${say}"><b>${ts}</b><small>${t===5?"˙"+zy:zy+zyTone[t-1]} · ${toneNames[t-1]}${exT?` · <span class="ex-zh">${exT.w}</span>`:""}</small></button>`}).join("")}</div>`;
+ $("pyDetail").querySelectorAll(".tone-btn").forEach(b=>b.onclick=()=>speak(b.dataset.say))}
+function renderPyChart(){
+ let count=0;
+ const head=`<tr><th class="corner">聲母<small>thanh mẫu ↓ · vận mẫu →</small></th>`+
+  PY_FINALS.map(f=>`<th>${f}<small class="zy">${PY_FINAL_ZY[f]||"—"}</small></th>`).join("")+"</tr>";
+ const rows=PY_INITIALS.map(([init,label,zy,valid])=>{
+  const ok=new Set(valid.split(" "));
+  const cells=PY_FINALS.map(fin=>{
+   if(!ok.has(fin))return `<td><span class="py-empty">·</span></td>`;
+   count++;
+   const syl=pySyllable(init,fin);
+   return `<td><button class="py-cell" data-init="${init}" data-label="${label}" data-zy="${zy}" data-fin="${fin}" data-syl="${syl}"><span class="syl">${syl}</span><small class="zy">${pyZhuyin(zy,fin)}</small></button></td>`}).join("");
+  return `<tr><th>${label}<small class="zy">${zy||"không thanh mẫu"}</small></th>${cells}</tr>`}).join("");
+ $("pyWrap").innerHTML=`<table class="py-chart"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
+ $("pyCount").textContent=count+" âm tiết hợp lệ";
+ $("pyWrap").querySelectorAll(".py-cell").forEach(c=>c.onclick=()=>selectPyCell(c,true))}
+function selectPyCell(c,scrollDetail){
+ if(pySel)pySel.classList.remove("sel");
+ pySel=c;c.classList.add("sel");
+ pyDetail(c.dataset.init,c.dataset.label,c.dataset.zy,c.dataset.fin);
+ if(scrollDetail&&window.innerWidth<700)$("pyDetail").scrollIntoView({behavior:"smooth",block:"nearest"})}
+renderPyChart();
+{const first=$("pyWrap").querySelector('[data-syl="ban"]');if(first)selectPyCell(first,false)}
+$("toggleZy").onchange=e=>$("pyWrap").classList.toggle("hide-zy",!e.target.checked);
+$("togglePySyl").onchange=e=>$("pyWrap").classList.toggle("hide-py",!e.target.checked);
+$("pyQ").oninput=()=>{
+ const q=pyStrip($("pyQ").value.trim()).replace(/v/g,"u");
+ const raw=$("pyQ").value.trim();
+ let hits=[];
+ $("pyWrap").querySelectorAll(".py-cell").forEach(c=>{
+  const zy=c.querySelector(".zy").textContent;
+  const hit=q&&(pyStrip(c.dataset.syl)===q||pyStrip(c.dataset.syl).startsWith(q)||(raw&&zy===raw));
+  c.classList.toggle("hit",!!hit);
+  if(hit)hits.push(c)});
+ $("pyCount").textContent=q?`Tìm thấy ${hits.length} âm tiết khớp “${raw}”`:
+  $("pyWrap").querySelectorAll(".py-cell").length+" âm tiết hợp lệ";
+ const exact=hits.find(c=>pyStrip(c.dataset.syl)===q)||hits[0];
+ if(exact){selectPyCell(exact,false);exact.scrollIntoView({block:"center",inline:"center",behavior:"smooth"})}};
 const chip=(t,s)=>`<span class="chip" onclick="speak('${s||t}')">${t}</span>`;
 $("tones").innerHTML=["mā 媽","má 麻","mǎ 馬","mà 罵","ma 嗎"].map(x=>chip(x,x.split(" ")[1])).join("");
-$("initials").innerHTML="b p m f d t n l g k h j q x zh ch sh r z c s y w".split(" ").map(x=>chip(x,x+"a")).join("");
-$("finals").innerHTML="a o e i u ü ai ei ao ou an en ang eng ong ia ie iao iu ian in iang ing iong ua uo uai ui uan un uang ueng üe üan ün er".split(" ").map(x=>chip(x,x)).join("");
 /* radicals */
 $("radGrid").innerHTML=DATA.radicals.map(r=>`<div class="tile rad"><div class="z">${r.r}</div><div class="py">${r.p}</div><small>bộ ${r.v}</small>${r.form&&r.form!==r.r?`<small class="form">dạng biến thể: ${r.form}</small>`:""}<small>Ví dụ: ${r.ex}</small><button class="spk" aria-label="Nghe bộ ${r.r}" onclick="speak('${r.r}')">${SPK}</button></div>`).join("");
 /* shadowing */
